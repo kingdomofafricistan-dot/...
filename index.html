@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لِسان — اللغة الأفريقستانية v7.3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap');
+:root{--gold:#D4A843;--gold-l:#F5D76E;--gold-d:#9A7420;--gold-glow:rgba(212,168,67,0.2);--bg:#06080F;--bg2:#0C0F1A;--bg3:#131825;--bg4:#1A2030;--border:rgba(212,168,67,0.12);--bh:rgba(212,168,67,0.35);--text:#EDE8DC;--td:rgba(237,232,220,0.5);--tdd:rgba(237,232,220,0.25);--blue:#00C8FF;--gf:#1A8A30;--gm:#BFFF00;--ok:rgba(40,160,70,0.2);--okb:#40B060;--fail:rgba(180,40,40,0.2);--failb:#D05050;--kids-bg:#FFF8EE;--kids-gold:#E8900A;--kids-blue:#2060D0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 40% at 20% 0%,rgba(212,168,67,0.07) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 100%,rgba(0,200,255,0.04) 0%,transparent 50%);}
+#lang-screen{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.ls-title{font-family:'Amiri',serif;font-size:2.2rem;color:var(--gold);text-align:center;}
+.ls-sub{font-size:0.85rem;color:var(--td);text-align:center;max-width:400px;line-height:1.6;}
+.ls-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:380px;width:90%;}
+.ls-btn{background:var(--bg3);border:2px solid var(--border);border-radius:18px;padding:18px 14px;cursor:pointer;transition:all 0.2s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.ls-btn:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.4);}
+.ls-flag{font-size:2.2rem;}
+.ls-name{font-size:0.95rem;font-weight:700;color:var(--text);}
+.ls-sub2{font-size:0.68rem;color:var(--td);}
+.flag-bar-ls{width:3px;height:36px;border-radius:2px;background:linear-gradient(to bottom,var(--blue) 33%,var(--gm) 33% 66%,var(--gf) 66%);margin-bottom:6px;}
+.header{position:sticky;top:0;z-index:200;background:rgba(6,8,15,0.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 18px;height:58px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:10px;}
+.flag-bar{width:3px;height:30px;border-radius:2px;background:linear-gradient(to bottom,var(--blue) 33%,var(--gm) 33% 66%,var(--gf) 66%);}
+.brand-name{font-family:'Amiri',serif;font-size:1.2rem;color:var(--gold);}
+.brand-sub{font-size:0.6rem;color:var(--tdd);letter-spacing:1px;}
+.header-r{display:flex;align-items:center;gap:8px;}
+.stat{display:flex;align-items:center;gap:5px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:0.78rem;}
+.stat.g{border-color:rgba(212,168,67,0.3);color:var(--gold-l);}
+.stat.f{border-color:rgba(255,140,0,0.3);color:#FFA030;}
+.lang-pill{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:0.78rem;cursor:pointer;color:var(--td);}
+.lang-pill:hover{border-color:var(--bh);color:var(--text);}
+.nav-wrap{position:sticky;top:58px;z-index:100;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 18px;overflow-x:auto;}
+.nav-wrap::-webkit-scrollbar{display:none;}
+.nav-tabs{display:flex;width:max-content;min-width:100%;}
+.tab{display:flex;align-items:center;gap:5px;padding:12px 16px;color:var(--td);font-size:0.82rem;font-weight:500;cursor:pointer;border:none;background:none;font-family:inherit;white-space:nowrap;border-bottom:2px solid transparent;transition:color 0.2s;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--gold-l);border-bottom-color:var(--gold);}
+.kids-tab{color:#FF9030!important;}
+.kids-tab.active{color:#FF6010!important;border-bottom-color:#FF7020!important;}
+.content{max-width:860px;margin:0 auto;padding:22px 18px;position:relative;z-index:1;}
+.section{display:none;}
+.section.active{display:block;animation:fadeIn 0.3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.sec-title{font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold);}
+.sec-count{font-size:0.72rem;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:3px 10px;color:var(--td);}
+.filter-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;}
+.pill{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--td);font-family:inherit;font-size:0.76rem;cursor:pointer;transition:all 0.15s;}
+.pill:hover{border-color:var(--bh);color:var(--text);}
+.pill.active{background:var(--gold-d);border-color:var(--gold);color:var(--gold-l);}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;}
+.vcard{background:var(--bg3);border:1px solid var(--border);border-radius:13px;padding:14px 12px;cursor:pointer;transition:all 0.2s;position:relative;text-align:center;}
+.vcard:hover{border-color:var(--bh);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.4);}
+.vcard-emoji{font-size:1.7rem;margin-bottom:6px;margin-top:2px;}
+.vcard-af{font-size:1rem;color:var(--gold-l);font-weight:700;margin-bottom:3px;direction:ltr;}
+.vcard-native{font-size:0.83rem;color:var(--text);}
+.vcard-cat{position:absolute;top:7px;right:7px;font-size:0.56rem;background:rgba(212,168,67,0.1);border:1px solid rgba(212,168,67,0.2);border-radius:6px;padding:1px 5px;color:var(--gold-d);}
+.search-box{position:relative;margin-bottom:14px;}
+.search-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:11px 42px 11px 14px;color:var(--text);font-family:inherit;font-size:0.88rem;outline:none;transition:border-color 0.2s;}
+.search-input:focus{border-color:rgba(212,168,67,0.4);}
+.search-input::placeholder{color:var(--tdd);}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--tdd);}
+.quiz-wrap{max-width:560px;margin:0 auto;}
+.quiz-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.q-prog{flex:1;height:5px;background:var(--bg4);border-radius:3px;overflow:hidden;}
+.q-fill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:3px;transition:width 0.5s;}
+.q-lbl{font-size:0.76rem;color:var(--td);white-space:nowrap;}
+.q-sc{font-size:0.76rem;color:var(--gold);white-space:nowrap;}
+.quiz-card{background:var(--bg3);border:1px solid var(--border);border-radius:18px;padding:28px 22px;text-align:center;margin-bottom:16px;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;}
+.quiz-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,var(--gold-glow) 0%,transparent 60%);}
+.q-type{font-size:0.68rem;color:var(--tdd);background:var(--bg4);padding:3px 10px;border-radius:10px;letter-spacing:1px;}
+.q-question{font-size:1.9rem;color:var(--gold-l);font-weight:700;position:relative;direction:ltr;}
+.q-hint{font-size:0.8rem;color:var(--td);}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px;}
+.qopt{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:12px;color:var(--text);font-family:inherit;font-size:0.86rem;cursor:pointer;transition:all 0.18s;text-align:center;}
+.qopt:hover:not(:disabled){border-color:var(--bh);background:var(--bg4);transform:translateY(-1px);}
+.qopt.correct{background:var(--ok);border-color:var(--okb);color:#80E080;}
+.qopt.wrong{background:var(--fail);border-color:var(--failb);color:#FF8080;}
+.qopt:disabled{cursor:default;}
+.quiz-fb{padding:11px 14px;border-radius:11px;font-size:0.86rem;text-align:center;display:none;margin-bottom:10px;}
+.quiz-fb.show{display:block;}
+.quiz-fb.ok{background:var(--ok);border:1px solid var(--okb);color:#80E080;}
+.quiz-fb.fail{background:var(--fail);border:1px solid var(--failb);color:#FF8080;}
+.next-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-d));border:none;border-radius:11px;padding:12px;color:#0A0A0A;font-family:inherit;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.next-btn:hover{opacity:0.9;transform:translateY(-1px);}
+.next-btn.hide{display:none;}
+.gram-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:12px;}
+.gram-title{font-size:0.98rem;color:var(--gold-l);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.gram-text{font-size:0.83rem;color:var(--td);line-height:1.8;}
+.example{background:var(--bg4);border:1px solid rgba(212,168,67,0.1);border-right:3px solid var(--gold-d);border-radius:9px;padding:10px 12px;margin-top:8px;direction:ltr;text-align:left;}
+.ex-af{font-size:0.95rem;color:var(--gold-l);font-weight:600;margin-bottom:3px;}
+.ex-nat{font-size:0.8rem;color:var(--td);}
+.nums-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(85px,1fr));gap:9px;}
+.ncard{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:13px 7px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.ncard:hover{border-color:var(--bh);transform:scale(1.05);}
+.nd{font-size:1.5rem;font-weight:800;color:var(--gold);}
+.naf{font-size:0.83rem;color:var(--text);margin:2px 0;direction:ltr;}
+.ch-box{background:var(--bg3);border:1px solid var(--border);border-radius:13px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.ch-lbl{font-size:0.7rem;color:var(--tdd);white-space:nowrap;}
+.ch-text{font-size:1.05rem;color:var(--gold-l);font-weight:700;}
+.word-bank{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;min-height:40px;direction:ltr;}
+.bword{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:6px 14px;color:var(--text);font-size:0.86rem;cursor:pointer;transition:all 0.15s;direction:ltr;}
+.bword:hover{border-color:var(--bh);color:var(--gold-l);transform:translateY(-1px);}
+.bword.used{opacity:0.25;cursor:default;transform:none;}
+.sentence-area{background:var(--bg3);border:2px dashed var(--border);border-radius:13px;padding:14px;min-height:52px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px;direction:ltr;}
+.sword{background:linear-gradient(135deg,var(--gold-d),rgba(154,116,32,0.7));color:#FFF8E0;border-radius:7px;padding:5px 12px;font-size:0.86rem;font-weight:600;cursor:pointer;}
+.sword:hover{opacity:0.7;}
+.builder-actions{display:flex;gap:7px;margin-bottom:12px;}
+.btn-check{background:linear-gradient(135deg,var(--gold),var(--gold-d));border:none;border-radius:9px;padding:9px 20px;color:#0A0A0A;font-family:inherit;font-size:0.88rem;font-weight:700;cursor:pointer;}
+.btn-clear{background:rgba(180,40,40,0.12);border:1px solid rgba(180,40,40,0.3);border-radius:9px;padding:9px 14px;color:#FF9090;font-family:inherit;font-size:0.88rem;cursor:pointer;}
+.btn-nxt{background:var(--bg4);border:1px solid var(--border);border-radius:9px;padding:9px 14px;color:var(--td);font-family:inherit;font-size:0.88rem;cursor:pointer;}
+.builder-fb{display:none;padding:11px 14px;border-radius:9px;font-size:0.86rem;margin-bottom:12px;}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-bg.show{display:flex;}
+.modal{background:var(--bg3);border:1px solid var(--border);border-radius:22px;padding:32px 28px;text-align:center;max-width:340px;width:90%;animation:popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes popIn{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-star{font-size:3.2rem;margin-bottom:10px;}
+.modal-title{font-family:'Amiri',serif;font-size:1.5rem;color:var(--gold);margin-bottom:6px;}
+.modal-body{font-size:0.88rem;color:var(--td);margin-bottom:22px;}
+.modal-btn{background:linear-gradient(135deg,var(--gold),var(--gold-d));border:none;border-radius:11px;padding:11px 28px;color:#0A0A0A;font-family:inherit;font-size:0.95rem;font-weight:700;cursor:pointer;}
+.kids-mode{background:var(--kids-bg);border-radius:18px;padding:20px;color:#3A2010;position:relative;overflow:hidden;}
+.kids-title{font-family:'Fredoka One',cursive;font-size:1.7rem;color:var(--kids-gold);text-align:center;margin-bottom:18px;}
+.kids-tabs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+.kid-tab{background:white;border:3px solid #DDD;border-radius:14px;padding:8px 16px;font-family:'Fredoka One',cursive;font-size:0.9rem;cursor:pointer;transition:all 0.2s;color:#555;box-shadow:0 3px 0 #CCC;}
+.kid-tab.ka{border-color:var(--kids-gold);color:var(--kids-gold);box-shadow:0 3px 0 #C07010;background:#FFFBF0;}
+.kids-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;}
+.kid-card{background:white;border:3px solid #EEE;border-radius:18px;padding:14px 9px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 0 #DDD;}
+.kid-card:hover{transform:translateY(-4px);box-shadow:0 8px 0 #DDD;}
+.kid-emoji{font-size:2.4rem;margin-bottom:5px;display:block;}
+.kid-af{font-family:'Fredoka One',cursive;font-size:0.95rem;color:var(--kids-gold);margin-bottom:2px;direction:ltr;}
+.kid-native{font-size:0.8rem;color:#555;font-weight:600;}
+.kids-quiz-card{background:white;border:4px solid var(--kids-gold);border-radius:22px;padding:24px;text-align:center;margin-bottom:16px;box-shadow:0 6px 0 #C07010;}
+.kq-q{font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--kids-blue);margin-bottom:4px;}
+.kq-h{font-size:0.82rem;color:#888;}
+.kids-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.kopt{background:white;border:3px solid #DDD;border-radius:14px;padding:12px;font-family:'Fredoka One',cursive;font-size:0.9rem;cursor:pointer;transition:all 0.15s;text-align:center;color:#444;box-shadow:0 3px 0 #CCC;}
+.kopt:hover:not(:disabled){border-color:var(--kids-gold);color:var(--kids-gold);transform:translateY(-2px);}
+.kopt.kc{border-color:#40B040;color:#208020;background:#F0FFF0;box-shadow:0 3px 0 #208020;}
+.kopt.kw{border-color:#D04040;color:#A02020;background:#FFF0F0;box-shadow:0 3px 0 #A02020;}
+.kopt:disabled{cursor:default;transform:none;}
+.k-stars{font-size:1.8rem;text-align:center;margin-bottom:12px;min-height:35px;}
+.kids-next-btn{width:100%;background:linear-gradient(135deg,var(--kids-gold),#C07010);border:none;border-radius:14px;padding:12px;font-family:'Fredoka One',cursive;font-size:1rem;color:white;cursor:pointer;box-shadow:0 4px 0 #A05010;}
+@media(max-width:600px){.content{padding:12px;}.vocab-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;}.quiz-opts{gap:7px;}.kids-cards{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));}}
+</style>
+
+<!-- Vocab data embedded safely as JSON -->
+<script id="vocab-data" type="application/json">[{"af": "Ugol", "ar": "ذهب", "en": "gold", "fr": "or", "de": "Gold", "cat": "general", "e": "🥇"}, {"af": "Currante", "ar": "عملة", "en": "currency", "fr": "monnaie", "de": "Währung", "cat": "general", "e": "💰"}, {"af": "desa", "ar": "إعلان", "en": "announcement", "fr": "annonce", "de": "Ankündigung", "cat": "general", "e": "📢"}, {"af": "doya", "ar": "حادث", "en": "accident", "fr": "accident", "de": "Unfall", "cat": "general", "e": "⚠️"}, {"af": "hui", "ar": "يجب", "en": "must", "fr": "doit", "de": "muss", "cat": "general", "e": "⚠️"}, {"af": "kome", "ar": "ولاء", "en": "loyalty", "fr": "loyauté", "de": "Loyalität", "cat": "general", "e": "🤝"}, {"af": "travo", "ar": "محتال", "en": "deceiver", "fr": "trompeur", "de": "Betrüger", "cat": "general", "e": "🎭"}, {"af": "estiblesh", "ar": "محتاج", "en": "needy", "fr": "nécessiteux", "de": "bedürftig", "cat": "general", "e": "🙏"}, {"af": "otomus", "ar": "أهلاً", "en": "hello", "fr": "bonjour", "de": "Hallo", "cat": "greet", "e": "👋"}, {"af": "eyoma", "ar": "وداعاً", "en": "goodbye", "fr": "au revoir", "de": "Auf Wiedersehen", "cat": "greet", "e": "🤗"}, {"af": "FA", "ar": "نعم", "en": "yes", "fr": "oui", "de": "ja", "cat": "greet", "e": "✅"}, {"af": "FÄ", "ar": "لا", "en": "no", "fr": "non", "de": "nein", "cat": "greet", "e": "❌"}, {"af": "salen", "ar": "سلام", "en": "peace", "fr": "paix", "de": "Frieden", "cat": "greet", "e": "🕊️"}, {"af": "mi", "ar": "أنا", "en": "I", "fr": "je", "de": "ich", "cat": "pronouns", "e": "👤"}, {"af": "tu", "ar": "أنت", "en": "you", "fr": "tu", "de": "du", "cat": "pronouns", "e": "👉"}, {"af": "lo", "ar": "هو", "en": "he", "fr": "il", "de": "er", "cat": "pronouns", "e": "👦"}, {"af": "la", "ar": "هي", "en": "she", "fr": "elle", "de": "sie", "cat": "pronouns", "e": "👧"}, {"af": "nemi", "ar": "نحن", "en": "we", "fr": "nous", "de": "wir", "cat": "pronouns", "e": "👥"}, {"af": "netu", "ar": "أنتم", "en": "you (plural)", "fr": "vous", "de": "ihr", "cat": "pronouns", "e": "👥"}, {"af": "nelo", "ar": "هم", "en": "they", "fr": "ils", "de": "sie", "cat": "pronouns", "e": "👥"}, {"af": "dof", "ar": "هو غير عاقل", "en": "it", "fr": "cela", "de": "es", "cat": "pronouns", "e": "📦"}, {"af": "dop", "ar": "هم غير عاقل", "en": "they (non-human)", "fr": "ceux", "de": "sie", "cat": "pronouns", "e": "📦"}, {"af": "lop", "ar": "ملكية غير مادية", "en": "abstract possession", "fr": "possession abstraite", "de": "abstrakter Besitz", "cat": "grammar", "e": "💭"}, {"af": "lopa", "ar": "ملكية مادية", "en": "physical possession", "fr": "possession physique", "de": "physischer Besitz", "cat": "grammar", "e": "📦"}, {"af": "lopiso", "ar": "ملكية جمع", "en": "plural possession", "fr": "possession plurielle", "de": "Pluralbesitz", "cat": "grammar", "e": "📦"}, {"af": "GINA", "ar": "توكيد", "en": "emphasis", "fr": "emphase", "de": "Betonung", "cat": "grammar", "e": "❗"}, {"af": "DOGINA", "ar": "نفي", "en": "negation", "fr": "négation", "de": "Verneinung", "cat": "grammar", "e": "❌"}, {"af": "kravax", "ar": "رأس", "en": "head", "fr": "tête", "de": "Kopf", "cat": "body", "e": "🧠"}, {"af": "luzhe", "ar": "عين", "en": "eye", "fr": "œil", "de": "Auge", "cat": "body", "e": "👁️"}, {"af": "senko", "ar": "أذن", "en": "ear", "fr": "oreille", "de": "Ohr", "cat": "body", "e": "👂"}, {"af": "narvex", "ar": "أنف", "en": "nose", "fr": "nez", "de": "Nase", "cat": "body", "e": "👃"}, {"af": "mokra", "ar": "فم", "en": "mouth", "fr": "bouche", "de": "Mund", "cat": "body", "e": "👄"}, {"af": "dentok", "ar": "سن", "en": "tooth", "fr": "dent", "de": "Zahn", "cat": "body", "e": "🦷"}, {"af": "lingrex", "ar": "لسان", "en": "tongue", "fr": "langue", "de": "Zunge", "cat": "body", "e": "👅"}, {"af": "hendak", "ar": "يد", "en": "hand", "fr": "main", "de": "Hand", "cat": "body", "e": "✋"}, {"af": "fotex", "ar": "قدم", "en": "foot", "fr": "pied", "de": "Fuß", "cat": "body", "e": "🦶"}, {"af": "kordel", "ar": "قلب", "en": "heart", "fr": "cœur", "de": "Herz", "cat": "body", "e": "❤️"}, {"af": "blaz", "ar": "دم", "en": "blood", "fr": "sang", "de": "Blut", "cat": "body", "e": "🩸"}, {"af": "oskra", "ar": "عظم", "en": "bone", "fr": "os", "de": "Knochen", "cat": "body", "e": "🦴"}, {"af": "skalen", "ar": "جلد", "en": "skin", "fr": "peau", "de": "Haut", "cat": "body", "e": "🧴"}, {"af": "harok", "ar": "شعر", "en": "hair", "fr": "cheveux", "de": "Haar", "cat": "body", "e": "💇"}, {"af": "spinal", "ar": "ظهر", "en": "back", "fr": "dos", "de": "Rücken", "cat": "body", "e": "🔙"}, {"af": "brenok", "ar": "صدر", "en": "chest", "fr": "poitrine", "de": "Brust", "cat": "body", "e": "💪"}, {"af": "stomek", "ar": "معدة", "en": "stomach", "fr": "estomac", "de": "Magen", "cat": "body", "e": "🫃"}, {"af": "armel", "ar": "ذراع", "en": "arm", "fr": "bras", "de": "Arm", "cat": "body", "e": "💪"}, {"af": "legrak", "ar": "ساق", "en": "leg", "fr": "jambe", "de": "Bein", "cat": "body", "e": "🦵"}, {"af": "fingrel", "ar": "إصبع", "en": "finger", "fr": "doigt", "de": "Finger", "cat": "body", "e": "☝️"}, {"af": "knoval", "ar": "ركبة", "en": "knee", "fr": "genou", "de": "Knie", "cat": "body", "e": "🦵"}, {"af": "sholdex", "ar": "كتف", "en": "shoulder", "fr": "épaule", "de": "Schulter", "cat": "body", "e": "💪"}, {"af": "nekral", "ar": "رقبة", "en": "neck", "fr": "cou", "de": "Hals", "cat": "body", "e": "🦒"}, {"af": "fazel", "ar": "وجه", "en": "face", "fr": "visage", "de": "Gesicht", "cat": "body", "e": "😊"}, {"af": "brovek", "ar": "حاجب", "en": "eyebrow", "fr": "sourcil", "de": "Augenbraue", "cat": "body", "e": "🤨"}, {"af": "liprak", "ar": "شفة", "en": "lip", "fr": "lèvre", "de": "Lippe", "cat": "body", "e": "💋"}, {"af": "chebok", "ar": "خد", "en": "cheek", "fr": "joue", "de": "Wange", "cat": "body", "e": "😊"}, {"af": "solak", "ar": "شمس", "en": "sun", "fr": "soleil", "de": "Sonne", "cat": "nature", "e": "☀️"}, {"af": "lunex", "ar": "قمر", "en": "moon", "fr": "lune", "de": "Mond", "cat": "nature", "e": "🌙"}, {"af": "steron", "ar": "نجمة", "en": "star", "fr": "étoile", "de": "Stern", "cat": "nature", "e": "⭐"}, {"af": "aquen", "ar": "ماء", "en": "water", "fr": "eau", "de": "Wasser", "cat": "nature", "e": "💧"}, {"af": "firax", "ar": "نار", "en": "fire", "fr": "feu", "de": "Feuer", "cat": "nature", "e": "🔥"}, {"af": "terok", "ar": "أرض", "en": "earth", "fr": "terre", "de": "Erde", "cat": "nature", "e": "🌍"}, {"af": "stonel", "ar": "حجر", "en": "stone", "fr": "pierre", "de": "Stein", "cat": "nature", "e": "🪨"}, {"af": "sandrex", "ar": "رمل", "en": "sand", "fr": "sable", "de": "Sand", "cat": "nature", "e": "🏖️"}, {"af": "soilak", "ar": "تراب", "en": "soil", "fr": "sol", "de": "Boden", "cat": "nature", "e": "🌱"}, {"af": "windel", "ar": "ريح", "en": "wind", "fr": "vent", "de": "Wind", "cat": "nature", "e": "💨"}, {"af": "rainox", "ar": "مطر", "en": "rain", "fr": "pluie", "de": "Regen", "cat": "nature", "e": "🌧️"}, {"af": "sevar", "ar": "بحر", "en": "sea", "fr": "mer", "de": "Meer", "cat": "nature", "e": "🌊"}, {"af": "montrex", "ar": "جبل", "en": "mountain", "fr": "montagne", "de": "Berg", "cat": "nature", "e": "⛰️"}, {"af": "treval", "ar": "شجرة", "en": "tree", "fr": "arbre", "de": "Baum", "cat": "nature", "e": "🌳"}, {"af": "florix", "ar": "زهرة", "en": "flower", "fr": "fleur", "de": "Blume", "cat": "nature", "e": "🌸"}, {"af": "grasel", "ar": "عشب", "en": "grass", "fr": "herbe", "de": "Gras", "cat": "nature", "e": "🌿"}, {"af": "skalex", "ar": "صخرة", "en": "rock", "fr": "rocher", "de": "Fels", "cat": "nature", "e": "🪨"}, {"af": "riveron", "ar": "نهر", "en": "river", "fr": "rivière", "de": "Fluss", "cat": "nature", "e": "🏞️"}, {"af": "lakon", "ar": "بحيرة", "en": "lake", "fr": "lac", "de": "See", "cat": "nature", "e": "🏞️"}, {"af": "valex", "ar": "وادي", "en": "valley", "fr": "vallée", "de": "Tal", "cat": "nature", "e": "🏔️"}, {"af": "dezrak", "ar": "صحراء", "en": "desert", "fr": "désert", "de": "Wüste", "cat": "nature", "e": "🏜️"}, {"af": "forestel", "ar": "غابة", "en": "forest", "fr": "forêt", "de": "Wald", "cat": "nature", "e": "🌲"}, {"af": "planek", "ar": "سهل", "en": "plain", "fr": "plaine", "de": "Ebene", "cat": "nature", "e": "🌾"}, {"af": "islond", "ar": "جزيرة", "en": "island", "fr": "île", "de": "Insel", "cat": "nature", "e": "🏝️"}, {"af": "clovel", "ar": "سحابة", "en": "cloud", "fr": "nuage", "de": "Wolke", "cat": "nature", "e": "☁️"}, {"af": "snowrak", "ar": "ثلج", "en": "snow", "fr": "neige", "de": "Schnee", "cat": "nature", "e": "❄️"}, {"af": "iceron", "ar": "جليد", "en": "ice", "fr": "glace", "de": "Eis", "cat": "nature", "e": "🧊"}, {"af": "earthok", "ar": "زلزال", "en": "earthquake", "fr": "tremblement", "de": "Erdbeben", "cat": "nature", "e": "🌍"}, {"af": "volkanek", "ar": "بركان", "en": "volcano", "fr": "volcan", "de": "Vulkan", "cat": "nature", "e": "🌋"}, {"af": "skyrak", "ar": "سماء", "en": "sky", "fr": "ciel", "de": "Himmel", "cat": "nature", "e": "🌤️"}, {"af": "aeron", "ar": "هواء", "en": "air", "fr": "air", "de": "Luft", "cat": "nature", "e": "💨"}, {"af": "lightrak", "ar": "ضوء", "en": "light", "fr": "lumière", "de": "Licht", "cat": "nature", "e": "💡"}, {"af": "darknel", "ar": "ظلام", "en": "darkness", "fr": "obscurité", "de": "Dunkelheit", "cat": "nature", "e": "🌑"}, {"af": "teroval", "ar": "إقليم", "en": "territory", "fr": "territoire", "de": "Territorium", "cat": "geo", "e": "🗺️"}, {"af": "bordrak", "ar": "حدود", "en": "border", "fr": "frontière", "de": "Grenze", "cat": "geo", "e": "🗺️"}, {"af": "mapen", "ar": "خريطة", "en": "map", "fr": "carte", "de": "Karte", "cat": "geo", "e": "🗺️"}, {"af": "nortek", "ar": "شمال", "en": "north", "fr": "nord", "de": "Norden", "cat": "geo", "e": "⬆️"}, {"af": "soutek", "ar": "جنوب", "en": "south", "fr": "sud", "de": "Süden", "cat": "geo", "e": "⬇️"}, {"af": "eastek", "ar": "شرق", "en": "east", "fr": "est", "de": "Osten", "cat": "geo", "e": "➡️"}, {"af": "westek", "ar": "غرب", "en": "west", "fr": "ouest", "de": "Westen", "cat": "geo", "e": "⬅️"}, {"af": "capitel", "ar": "عاصمة", "en": "capital", "fr": "capitale", "de": "Hauptstadt", "cat": "geo", "e": "🏛️"}, {"af": "porton", "ar": "ميناء", "en": "port", "fr": "port", "de": "Hafen", "cat": "geo", "e": "⚓"}, {"af": "aironek", "ar": "مطار", "en": "airport", "fr": "aéroport", "de": "Flughafen", "cat": "geo", "e": "✈️"}, {"af": "roadek", "ar": "طريق", "en": "road", "fr": "route", "de": "Straße", "cat": "geo", "e": "🛣️"}, {"af": "bridgel", "ar": "جسر", "en": "bridge", "fr": "pont", "de": "Brücke", "cat": "geo", "e": "🌉"}, {"af": "tunnelek", "ar": "نفق", "en": "tunnel", "fr": "tunnel", "de": "Tunnel", "cat": "geo", "e": "🚇"}, {"af": "damon", "ar": "سد", "en": "dam", "fr": "barrage", "de": "Damm", "cat": "geo", "e": "🏗️"}, {"af": "wellek", "ar": "بئر", "en": "well", "fr": "puits", "de": "Brunnen", "cat": "geo", "e": "🪣"}, {"af": "minezel", "ar": "منجم", "en": "mine", "fr": "mine", "de": "Mine", "cat": "geo", "e": "⛏️"}, {"af": "oilrak", "ar": "بترول", "en": "oil", "fr": "pétrole", "de": "Öl", "cat": "geo", "e": "🛢️"}, {"af": "gazelek", "ar": "غاز", "en": "gas", "fr": "gaz", "de": "Gas", "cat": "geo", "e": "💨"}, {"af": "zarkon", "ar": "كلب", "en": "dog", "fr": "chien", "de": "Hund", "cat": "animals", "e": "🐕"}, {"af": "katel", "ar": "قطة", "en": "cat", "fr": "chat", "de": "Katze", "cat": "animals", "e": "🐈"}, {"af": "biron", "ar": "طير", "en": "bird", "fr": "oiseau", "de": "Vogel", "cat": "animals", "e": "🐦"}, {"af": "melqua", "ar": "سمكة", "en": "fish", "fr": "poisson", "de": "Fisch", "cat": "animals", "e": "🐟"}, {"af": "torvak", "ar": "حصان", "en": "horse", "fr": "cheval", "de": "Pferd", "cat": "animals", "e": "🐎"}, {"af": "cowen", "ar": "بقرة", "en": "cow", "fr": "vache", "de": "Kuh", "cat": "animals", "e": "🐄"}, {"af": "shevra", "ar": "خروف", "en": "sheep", "fr": "mouton", "de": "Schaf", "cat": "animals", "e": "🐑"}, {"af": "sivrax", "ar": "ثعبان", "en": "snake", "fr": "serpent", "de": "Schlange", "cat": "animals", "e": "🐍"}, {"af": "zikta", "ar": "حشرة", "en": "insect", "fr": "insecte", "de": "Insekt", "cat": "animals", "e": "🐛"}, {"af": "lionek", "ar": "أسد", "en": "lion", "fr": "lion", "de": "Löwe", "cat": "animals", "e": "🦁"}, {"af": "tigrelon", "ar": "نمر", "en": "tiger", "fr": "tigre", "de": "Tiger", "cat": "animals", "e": "🐯"}, {"af": "elifon", "ar": "فيل", "en": "elephant", "fr": "éléphant", "de": "Elefant", "cat": "animals", "e": "🐘"}, {"af": "kamelon", "ar": "جمل", "en": "camel", "fr": "chameau", "de": "Kamel", "cat": "animals", "e": "🐪"}, {"af": "monkrel", "ar": "قرد", "en": "monkey", "fr": "singe", "de": "Affe", "cat": "animals", "e": "🐒"}, {"af": "crokonel", "ar": "تمساح", "en": "crocodile", "fr": "crocodile", "de": "Krokodil", "cat": "animals", "e": "🐊"}, {"af": "eaglerak", "ar": "نسر", "en": "eagle", "fr": "aigle", "de": "Adler", "cat": "animals", "e": "🦅"}, {"af": "owlek", "ar": "بومة", "en": "owl", "fr": "hibou", "de": "Eule", "cat": "animals", "e": "🦉"}, {"af": "scorpek", "ar": "عقرب", "en": "scorpion", "fr": "scorpion", "de": "Skorpion", "cat": "animals", "e": "🦂"}, {"af": "goatek", "ar": "ماعز", "en": "goat", "fr": "chèvre", "de": "Ziege", "cat": "animals", "e": "🐐"}, {"af": "donkrel", "ar": "حمار", "en": "donkey", "fr": "âne", "de": "Esel", "cat": "animals", "e": "🫏"}, {"af": "rabbion", "ar": "أرنب", "en": "rabbit", "fr": "lapin", "de": "Kaninchen", "cat": "animals", "e": "🐰"}, {"af": "foxelon", "ar": "ثعلب", "en": "fox", "fr": "renard", "de": "Fuchs", "cat": "animals", "e": "🦊"}, {"af": "wolverak", "ar": "ذئب", "en": "wolf", "fr": "loup", "de": "Wolf", "cat": "animals", "e": "🐺"}, {"af": "bearelon", "ar": "دب", "en": "bear", "fr": "ours", "de": "Bär", "cat": "animals", "e": "🐻"}, {"af": "Szchabreto", "ar": "يأكل", "en": "eat", "fr": "manger", "de": "essen", "cat": "verbs", "e": "🍽️"}, {"af": "Chopostre", "ar": "يشرب", "en": "drink", "fr": "boire", "de": "trinken", "cat": "verbs", "e": "🥤"}, {"af": "sliven", "ar": "ينام", "en": "sleep", "fr": "dormir", "de": "schlafen", "cat": "verbs", "e": "😴"}, {"af": "wekro", "ar": "يستيقظ", "en": "wake up", "fr": "se réveiller", "de": "aufwachen", "cat": "verbs", "e": "⏰"}, {"af": "walken", "ar": "يمشي", "en": "walk", "fr": "marcher", "de": "gehen", "cat": "verbs", "e": "🚶"}, {"af": "runex", "ar": "يركض", "en": "run", "fr": "courir", "de": "laufen", "cat": "verbs", "e": "🏃"}, {"af": "siton", "ar": "يجلس", "en": "sit", "fr": "asseoir", "de": "sitzen", "cat": "verbs", "e": "🪑"}, {"af": "standok", "ar": "يقف", "en": "stand", "fr": "debout", "de": "stehen", "cat": "verbs", "e": "🧍"}, {"af": "sprel", "ar": "يتكلم", "en": "speak", "fr": "parler", "de": "sprechen", "cat": "verbs", "e": "🗣️"}, {"af": "hearok", "ar": "يسمع", "en": "hear", "fr": "entendre", "de": "hören", "cat": "verbs", "e": "👂"}, {"af": "sevron", "ar": "يرى", "en": "see", "fr": "voir", "de": "sehen", "cat": "verbs", "e": "👁️"}, {"af": "knar", "ar": "يعرف", "en": "know", "fr": "savoir", "de": "wissen", "cat": "verbs", "e": "🧠"}, {"af": "finka", "ar": "يفكر", "en": "think", "fr": "penser", "de": "denken", "cat": "verbs", "e": "💭"}, {"af": "lovek", "ar": "يحب", "en": "love", "fr": "aimer", "de": "lieben", "cat": "verbs", "e": "❤️"}, {"af": "hatek", "ar": "يكره", "en": "hate", "fr": "haïr", "de": "hassen", "cat": "verbs", "e": "😠"}, {"af": "givon", "ar": "يعطي", "en": "give", "fr": "donner", "de": "geben", "cat": "verbs", "e": "🎁"}, {"af": "takor", "ar": "يأخذ", "en": "take", "fr": "prendre", "de": "nehmen", "cat": "verbs", "e": "✋"}, {"af": "komel", "ar": "يأتي", "en": "come", "fr": "venir", "de": "kommen", "cat": "verbs", "e": "🏃"}, {"af": "zalinde", "ar": "يذهب", "en": "go", "fr": "aller", "de": "gehen", "cat": "verbs", "e": "🚶"}, {"af": "dinex", "ar": "يموت", "en": "die", "fr": "mourir", "de": "sterben", "cat": "verbs", "e": "💀"}, {"af": "bornel", "ar": "يولد", "en": "be born", "fr": "naître", "de": "geboren werden", "cat": "verbs", "e": "👶"}, {"af": "kralek", "ar": "يقتل", "en": "kill", "fr": "tuer", "de": "töten", "cat": "verbs", "e": "⚔️"}, {"af": "sayen", "ar": "يقول", "en": "say", "fr": "dire", "de": "sagen", "cat": "verbs", "e": "💬"}, {"af": "hitok", "ar": "يضرب", "en": "hit", "fr": "frapper", "de": "schlagen", "cat": "verbs", "e": "👊"}, {"af": "carryn", "ar": "يحمل", "en": "carry", "fr": "porter", "de": "tragen", "cat": "verbs", "e": "💼"}, {"af": "brakto", "ar": "يبني", "en": "build", "fr": "construire", "de": "bauen", "cat": "verbs", "e": "🏗️"}, {"af": "zirel", "ar": "يكتب", "en": "write", "fr": "écrire", "de": "schreiben", "cat": "verbs", "e": "✍️"}, {"af": "fonka", "ar": "يقرأ", "en": "read", "fr": "lire", "de": "lesen", "cat": "verbs", "e": "📖"}, {"af": "trava", "ar": "يعمل", "en": "work", "fr": "travailler", "de": "arbeiten", "cat": "verbs", "e": "💼"}, {"af": "opren", "ar": "يفتح", "en": "open", "fr": "ouvrir", "de": "öffnen", "cat": "verbs", "e": "🔓"}, {"af": "klosen", "ar": "يغلق", "en": "close", "fr": "fermer", "de": "schließen", "cat": "verbs", "e": "🔒"}, {"af": "plavek", "ar": "يسبح", "en": "swim", "fr": "nager", "de": "schwimmen", "cat": "verbs", "e": "🏊"}, {"af": "fliven", "ar": "يطير", "en": "fly", "fr": "voler", "de": "fliegen", "cat": "verbs", "e": "✈️"}, {"af": "singelon", "ar": "يغني", "en": "sing", "fr": "chanter", "de": "singen", "cat": "verbs", "e": "🎵"}, {"af": "danselek", "ar": "يرقص", "en": "dance", "fr": "danser", "de": "tanzen", "cat": "verbs", "e": "💃"}, {"af": "laughon", "ar": "يضحك", "en": "laugh", "fr": "rire", "de": "lachen", "cat": "verbs", "e": "😂"}, {"af": "croven", "ar": "يبكي", "en": "cry", "fr": "pleurer", "de": "weinen", "cat": "verbs", "e": "😭"}, {"af": "preyok", "ar": "يصلي", "en": "pray", "fr": "prier", "de": "beten", "cat": "verbs", "e": "🙏"}, {"af": "fastek", "ar": "يصوم", "en": "fast", "fr": "jeûner", "de": "fasten", "cat": "verbs", "e": "🌙"}, {"af": "judekon", "ar": "يحكم", "en": "judge", "fr": "juger", "de": "urteilen", "cat": "verbs", "e": "⚖️"}, {"af": "rulekon", "ar": "يسود", "en": "rule", "fr": "régner", "de": "herrschen", "cat": "verbs", "e": "👑"}, {"af": "signex", "ar": "يوقع", "en": "sign", "fr": "signer", "de": "unterschreiben", "cat": "verbs", "e": "✍️"}, {"af": "declarok", "ar": "يعلن", "en": "declare", "fr": "déclarer", "de": "erklären", "cat": "verbs", "e": "📢"}, {"af": "arrestek", "ar": "يعتقل", "en": "arrest", "fr": "arrêter", "de": "verhaften", "cat": "verbs", "e": "🚔"}, {"af": "relezon", "ar": "يطلق سراح", "en": "release", "fr": "libérer", "de": "freilassen", "cat": "verbs", "e": "🔓"}, {"af": "electron", "ar": "ينتخب", "en": "elect", "fr": "élire", "de": "wählen", "cat": "verbs", "e": "🗳️"}, {"af": "votekon", "ar": "يصوت", "en": "vote", "fr": "voter", "de": "abstimmen", "cat": "verbs", "e": "🗳️"}, {"af": "tradeon", "ar": "يتاجر", "en": "trade", "fr": "commercer", "de": "handeln", "cat": "verbs", "e": "🤝"}, {"af": "investek", "ar": "يستثمر", "en": "invest", "fr": "investir", "de": "investieren", "cat": "verbs", "e": "📈"}, {"af": "healon", "ar": "يشفي", "en": "heal", "fr": "guérir", "de": "heilen", "cat": "verbs", "e": "💊"}, {"af": "marryek", "ar": "يتزوج", "en": "marry", "fr": "se marier", "de": "heiraten", "cat": "verbs", "e": "💍"}, {"af": "divorzon", "ar": "يطلق", "en": "divorce", "fr": "divorcer", "de": "scheiden", "cat": "verbs", "e": "💔"}, {"af": "travelon", "ar": "يسافر", "en": "travel", "fr": "voyager", "de": "reisen", "cat": "verbs", "e": "✈️"}, {"af": "returnek", "ar": "يعود", "en": "return", "fr": "revenir", "de": "zurückkehren", "cat": "verbs", "e": "🔄"}, {"af": "waitok", "ar": "ينتظر", "en": "wait", "fr": "attendre", "de": "warten", "cat": "verbs", "e": "⏳"}, {"af": "searchon", "ar": "يبحث", "en": "search", "fr": "chercher", "de": "suchen", "cat": "verbs", "e": "🔍"}, {"af": "findelon", "ar": "يجد", "en": "find", "fr": "trouver", "de": "finden", "cat": "verbs", "e": "✅"}, {"af": "winekon", "ar": "يفوز", "en": "win", "fr": "gagner", "de": "gewinnen", "cat": "verbs", "e": "🏆"}, {"af": "loseton", "ar": "يخسر", "en": "lose", "fr": "perdre", "de": "verlieren", "cat": "verbs", "e": "😔"}, {"af": "planekon", "ar": "يخطط", "en": "plan", "fr": "planifier", "de": "planen", "cat": "verbs", "e": "📋"}, {"af": "createkon", "ar": "يخلق", "en": "create", "fr": "créer", "de": "erschaffen", "cat": "verbs", "e": "✨"}, {"af": "destroyek", "ar": "يدمر", "en": "destroy", "fr": "détruire", "de": "zerstören", "cat": "verbs", "e": "💥"}, {"af": "protecton", "ar": "يحمي", "en": "protect", "fr": "protéger", "de": "schützen", "cat": "verbs", "e": "🛡️"}, {"af": "attackon", "ar": "يهاجم", "en": "attack", "fr": "attaquer", "de": "angreifen", "cat": "verbs", "e": "⚔️"}, {"af": "defendek", "ar": "يدافع", "en": "defend", "fr": "défendre", "de": "verteidigen", "cat": "verbs", "e": "🛡️"}, {"af": "negotion", "ar": "يفاوض", "en": "negotiate", "fr": "négocier", "de": "verhandeln", "cat": "verbs", "e": "🤝"}, {"af": "agrekon", "ar": "يوافق", "en": "agree", "fr": "accepter", "de": "zustimmen", "cat": "verbs", "e": "✅"}, {"af": "rejecton", "ar": "يرفض", "en": "reject", "fr": "rejeter", "de": "ablehnen", "cat": "verbs", "e": "❌"}, {"af": "publishon", "ar": "ينشر", "en": "publish", "fr": "publier", "de": "veröffentlichen", "cat": "verbs", "e": "📢"}, {"af": "translatek", "ar": "يترجم", "en": "translate", "fr": "traduire", "de": "übersetzen", "cat": "verbs", "e": "🌐"}, {"af": "ene", "ar": "ينهي", "en": "finish", "fr": "finir", "de": "beenden", "cat": "verbs", "e": "✅"}, {"af": "Notk", "ar": "يمنع", "en": "forbid", "fr": "interdire", "de": "verbieten", "cat": "verbs", "e": "🚫"}, {"af": "Yotk", "ar": "يسمح", "en": "allow", "fr": "permettre", "de": "erlauben", "cat": "verbs", "e": "✅"}, {"af": "belko", "ar": "جميل", "en": "beautiful", "fr": "beau", "de": "schön", "cat": "adj", "e": "✨"}, {"af": "yami", "ar": "لذيذ", "en": "delicious", "fr": "délicieux", "de": "lecker", "cat": "adj", "e": "😋"}, {"af": "zekwi", "ar": "ذكي", "en": "smart", "fr": "intelligent", "de": "klug", "cat": "adj", "e": "🧠"}, {"af": "vorta", "ar": "سريع", "en": "fast", "fr": "rapide", "de": "schnell", "cat": "adj", "e": "⚡"}, {"af": "kruza", "ar": "قوي", "en": "strong", "fr": "fort", "de": "stark", "cat": "adj", "e": "💪"}, {"af": "duma", "ar": "غبي", "en": "dumb", "fr": "stupide", "de": "dumm", "cat": "adj", "e": "😐"}, {"af": "lenwi", "ar": "كسول", "en": "lazy", "fr": "paresseux", "de": "faul", "cat": "adj", "e": "😴"}, {"af": "towa", "ar": "طويل", "en": "tall", "fr": "grand", "de": "groß", "cat": "adj", "e": "📏"}, {"af": "mota", "ar": "قصير", "en": "short", "fr": "court", "de": "kurz", "cat": "adj", "e": "📏"}, {"af": "shimi", "ar": "هادئ", "en": "calm", "fr": "calme", "de": "ruhig", "cat": "adj", "e": "😌"}, {"af": "ronga", "ar": "مزعج", "en": "noisy", "fr": "bruyant", "de": "laut", "cat": "adj", "e": "📢"}, {"af": "krul", "ar": "كبير", "en": "big", "fr": "grand", "de": "groß", "cat": "adj", "e": "🔲"}, {"af": "minel", "ar": "صغير", "en": "small", "fr": "petit", "de": "klein", "cat": "adj", "e": "🔹"}, {"af": "novek", "ar": "جديد", "en": "new", "fr": "nouveau", "de": "neu", "cat": "adj", "e": "🆕"}, {"af": "oldek", "ar": "قديم", "en": "old", "fr": "vieux", "de": "alt", "cat": "adj", "e": "🏛️"}, {"af": "firak", "ar": "حار", "en": "hot", "fr": "chaud", "de": "heiß", "cat": "adj", "e": "🔥"}, {"af": "koldak", "ar": "بارد", "en": "cold", "fr": "froid", "de": "kalt", "cat": "adj", "e": "❄️"}, {"af": "richek", "ar": "غني", "en": "rich", "fr": "riche", "de": "reich", "cat": "adj", "e": "💰"}, {"af": "poorek", "ar": "فقير", "en": "poor", "fr": "pauvre", "de": "arm", "cat": "adj", "e": "😔"}, {"af": "happok", "ar": "سعيد", "en": "happy", "fr": "heureux", "de": "glücklich", "cat": "adj", "e": "😊"}, {"af": "sadek", "ar": "حزين", "en": "sad", "fr": "triste", "de": "traurig", "cat": "adj", "e": "😢"}, {"af": "bravok", "ar": "شجاع", "en": "brave", "fr": "courageux", "de": "mutig", "cat": "adj", "e": "🦁"}, {"af": "cowardek", "ar": "جبان", "en": "cowardly", "fr": "lâche", "de": "feige", "cat": "adj", "e": "😨"}, {"af": "honestek", "ar": "أمين", "en": "honest", "fr": "honnête", "de": "ehrlich", "cat": "adj", "e": "✅"}, {"af": "lyarek", "ar": "كاذب", "en": "liar", "fr": "menteur", "de": "Lügner", "cat": "adj", "e": "🤥"}, {"af": "cleanek", "ar": "نظيف", "en": "clean", "fr": "propre", "de": "sauber", "cat": "adj", "e": "🧹"}, {"af": "dirtek", "ar": "وسخ", "en": "dirty", "fr": "sale", "de": "schmutzig", "cat": "adj", "e": "🤢"}, {"af": "safek", "ar": "آمن", "en": "safe", "fr": "sûr", "de": "sicher", "cat": "adj", "e": "🛡️"}, {"af": "dangrek", "ar": "خطير", "en": "dangerous", "fr": "dangereux", "de": "gefährlich", "cat": "adj", "e": "⚠️"}, {"af": "freek", "ar": "حر", "en": "free", "fr": "libre", "de": "frei", "cat": "adj", "e": "🕊️"}, {"af": "slavek", "ar": "مستعبد", "en": "enslaved", "fr": "esclave", "de": "versklavt", "cat": "adj", "e": "⛓️"}, {"af": "justok", "ar": "عادل", "en": "just", "fr": "juste", "de": "gerecht", "cat": "adj", "e": "⚖️"}, {"af": "wrongek", "ar": "ظالم", "en": "unjust", "fr": "injuste", "de": "ungerecht", "cat": "adj", "e": "❌"}, {"af": "holyek", "ar": "مقدس", "en": "holy", "fr": "saint", "de": "heilig", "cat": "adj", "e": "✨"}, {"af": "wisek", "ar": "حكيم", "en": "wise", "fr": "sage", "de": "weise", "cat": "adj", "e": "🦉"}, {"af": "foolek", "ar": "أحمق", "en": "foolish", "fr": "stupide", "de": "töricht", "cat": "adj", "e": "🤡"}, {"af": "loyalek", "ar": "وفي", "en": "loyal", "fr": "loyal", "de": "loyal", "cat": "adj", "e": "🤝"}, {"af": "traitorek", "ar": "خائن", "en": "traitor", "fr": "traître", "de": "Verräter", "cat": "adj", "e": "🗡️"}, {"af": "proudek", "ar": "فخور", "en": "proud", "fr": "fier", "de": "stolz", "cat": "adj", "e": "😤"}, {"af": "humblok", "ar": "متواضع", "en": "humble", "fr": "humble", "de": "bescheiden", "cat": "adj", "e": "🙏"}, {"af": "generok", "ar": "كريم", "en": "generous", "fr": "généreux", "de": "großzügig", "cat": "adj", "e": "🎁"}, {"af": "stingek", "ar": "بخيل", "en": "stingy", "fr": "avare", "de": "geizig", "cat": "adj", "e": "💰"}, {"af": "patientek", "ar": "صبور", "en": "patient", "fr": "patient", "de": "geduldig", "cat": "adj", "e": "⏳"}, {"af": "impatientek", "ar": "متسرع", "en": "impatient", "fr": "impatient", "de": "ungeduldig", "cat": "adj", "e": "😤"}, {"af": "makop", "ar": "متعب", "en": "tired", "fr": "fatigué", "de": "müde", "cat": "adj", "e": "😴"}, {"af": "soner", "ar": "غاضب", "en": "angry", "fr": "en colère", "de": "wütend", "cat": "adj", "e": "😠"}, {"af": "kolwe", "ar": "مريض", "en": "sick", "fr": "malade", "de": "krank", "cat": "adj", "e": "🤒"}, {"af": "bel", "ar": "أبيض", "en": "white", "fr": "blanc", "de": "weiß", "cat": "colors", "e": "⬜"}, {"af": "noxar", "ar": "أسود", "en": "black", "fr": "noir", "de": "schwarz", "cat": "colors", "e": "⬛"}, {"af": "rava", "ar": "أحمر", "en": "red", "fr": "rouge", "de": "rot", "cat": "colors", "e": "🔴"}, {"af": "zela", "ar": "أصفر", "en": "yellow", "fr": "jaune", "de": "gelb", "cat": "colors", "e": "🟡"}, {"af": "grena", "ar": "أخضر", "en": "green", "fr": "vert", "de": "grün", "cat": "colors", "e": "🟢"}, {"af": "zirak", "ar": "أزرق", "en": "blue", "fr": "bleu", "de": "blau", "cat": "colors", "e": "🔵"}, {"af": "oranjek", "ar": "برتقالي", "en": "orange", "fr": "orange", "de": "orange", "cat": "colors", "e": "🟠"}, {"af": "purplek", "ar": "بنفسجي", "en": "purple", "fr": "violet", "de": "lila", "cat": "colors", "e": "🟣"}, {"af": "brownek", "ar": "بني", "en": "brown", "fr": "marron", "de": "braun", "cat": "colors", "e": "🟤"}, {"af": "greyek", "ar": "رمادي", "en": "gray", "fr": "gris", "de": "grau", "cat": "colors", "e": "🔘"}, {"af": "pinkek", "ar": "وردي", "en": "pink", "fr": "rose", "de": "rosa", "cat": "colors", "e": "🌸"}, {"af": "goldek", "ar": "ذهبي", "en": "golden", "fr": "doré", "de": "golden", "cat": "colors", "e": "🌟"}, {"af": "silvrek", "ar": "فضي", "en": "silver", "fr": "argenté", "de": "silbern", "cat": "colors", "e": "⚪"}, {"af": "noxa", "ar": "الآن", "en": "now", "fr": "maintenant", "de": "jetzt", "cat": "time", "e": "⏰"}, {"af": "befrex", "ar": "قبل", "en": "before", "fr": "avant", "de": "vor", "cat": "time", "e": "⬅️"}, {"af": "aftra", "ar": "بعد", "en": "after", "fr": "après", "de": "nach", "cat": "time", "e": "➡️"}, {"af": "todex", "ar": "اليوم", "en": "today", "fr": "aujourd'hui", "de": "heute", "cat": "time", "e": "📅"}, {"af": "yestok", "ar": "أمس", "en": "yesterday", "fr": "hier", "de": "gestern", "cat": "time", "e": "📆"}, {"af": "tomar", "ar": "غداً", "en": "tomorrow", "fr": "demain", "de": "morgen", "cat": "time", "e": "🌅"}, {"af": "mornek", "ar": "صباح", "en": "morning", "fr": "matin", "de": "Morgen", "cat": "time", "e": "🌅"}, {"af": "afternok", "ar": "ظهر", "en": "noon", "fr": "midi", "de": "Mittag", "cat": "time", "e": "☀️"}, {"af": "evenek", "ar": "مساء", "en": "evening", "fr": "soir", "de": "Abend", "cat": "time", "e": "🌆"}, {"af": "nightok", "ar": "ليل", "en": "night", "fr": "nuit", "de": "Nacht", "cat": "time", "e": "🌙"}, {"af": "weekon", "ar": "أسبوع", "en": "week", "fr": "semaine", "de": "Woche", "cat": "time", "e": "📅"}, {"af": "monthek", "ar": "شهر", "en": "month", "fr": "mois", "de": "Monat", "cat": "time", "e": "🗓️"}, {"af": "yearon", "ar": "سنة", "en": "year", "fr": "an", "de": "Jahr", "cat": "time", "e": "📆"}, {"af": "hourelon", "ar": "ساعة", "en": "hour", "fr": "heure", "de": "Stunde", "cat": "time", "e": "🕐"}, {"af": "minutek", "ar": "دقيقة", "en": "minute", "fr": "minute", "de": "Minute", "cat": "time", "e": "⏱️"}, {"af": "secondek", "ar": "ثانية", "en": "second", "fr": "seconde", "de": "Sekunde", "cat": "time", "e": "⚡"}, {"af": "alwayok", "ar": "دائماً", "en": "always", "fr": "toujours", "de": "immer", "cat": "time", "e": "♾️"}, {"af": "neverok", "ar": "أبداً", "en": "never", "fr": "jamais", "de": "niemals", "cat": "time", "e": "🚫"}, {"af": "sometimek", "ar": "أحياناً", "en": "sometimes", "fr": "parfois", "de": "manchmal", "cat": "time", "e": "🔀"}, {"af": "soonek", "ar": "قريباً", "en": "soon", "fr": "bientôt", "de": "bald", "cat": "time", "e": "⏩"}, {"af": "latekon", "ar": "متأخراً", "en": "late", "fr": "tard", "de": "spät", "cat": "time", "e": "🕐"}, {"af": "earlykon", "ar": "مبكراً", "en": "early", "fr": "tôt", "de": "früh", "cat": "time", "e": "🌅"}, {"af": "hera", "ar": "هنا", "en": "here", "fr": "ici", "de": "hier", "cat": "place", "e": "📍"}, {"af": "therex", "ar": "هناك", "en": "there", "fr": "là-bas", "de": "dort", "cat": "place", "e": "📌"}, {"af": "upra", "ar": "فوق", "en": "above", "fr": "au-dessus", "de": "oben", "cat": "place", "e": "⬆️"}, {"af": "donak", "ar": "تحت", "en": "below", "fr": "en-dessous", "de": "unten", "cat": "place", "e": "⬇️"}, {"af": "insen", "ar": "داخل", "en": "inside", "fr": "dedans", "de": "innen", "cat": "place", "e": "📦"}, {"af": "outrex", "ar": "خارج", "en": "outside", "fr": "dehors", "de": "außen", "cat": "place", "e": "🚪"}, {"af": "rightek", "ar": "يمين", "en": "right", "fr": "droite", "de": "rechts", "cat": "place", "e": "➡️"}, {"af": "leftra", "ar": "يسار", "en": "left", "fr": "gauche", "de": "links", "cat": "place", "e": "⬅️"}, {"af": "kaba", "ar": "أب", "en": "father", "fr": "père", "de": "Vater", "cat": "family", "e": "👨"}, {"af": "kama", "ar": "أم", "en": "mother", "fr": "mère", "de": "Mutter", "cat": "family", "e": "👩"}, {"af": "kabas", "ar": "أبي", "en": "my father", "fr": "mon père", "de": "mein Vater", "cat": "family", "e": "👨"}, {"af": "kamas", "ar": "أمي", "en": "my mother", "fr": "ma mère", "de": "meine Mutter", "cat": "family", "e": "👩"}, {"af": "sunel", "ar": "ابن", "en": "son", "fr": "fils", "de": "Sohn", "cat": "family", "e": "👦"}, {"af": "dotra", "ar": "بنت", "en": "daughter", "fr": "fille", "de": "Tochter", "cat": "family", "e": "👧"}, {"af": "brokex", "ar": "أخ", "en": "brother", "fr": "frère", "de": "Bruder", "cat": "family", "e": "👦"}, {"af": "sistrex", "ar": "أخت", "en": "sister", "fr": "sœur", "de": "Schwester", "cat": "family", "e": "👧"}, {"af": "huskel", "ar": "زوج", "en": "husband", "fr": "mari", "de": "Ehemann", "cat": "family", "e": "🤵"}, {"af": "kamrel", "ar": "زوجة", "en": "wife", "fr": "femme", "de": "Ehefrau", "cat": "family", "e": "👰"}, {"af": "grandfak", "ar": "جد", "en": "grandfather", "fr": "grand-père", "de": "Großvater", "cat": "family", "e": "👴"}, {"af": "grandmak", "ar": "جدة", "en": "grandmother", "fr": "grand-mère", "de": "Großmutter", "cat": "family", "e": "👵"}, {"af": "unkelon", "ar": "عم أو خال", "en": "uncle", "fr": "oncle", "de": "Onkel", "cat": "family", "e": "👨"}, {"af": "auntek", "ar": "عمة أو خالة", "en": "aunt", "fr": "tante", "de": "Tante", "cat": "family", "e": "👩"}, {"af": "cousinek", "ar": "ابن عم", "en": "cousin", "fr": "cousin", "de": "Cousin", "cat": "family", "e": "👦"}, {"af": "frenda", "ar": "صديق", "en": "friend", "fr": "ami", "de": "Freund", "cat": "social", "e": "🤝"}, {"af": "dravok", "ar": "عدو", "en": "enemy", "fr": "ennemi", "de": "Feind", "cat": "social", "e": "⚔️"}, {"af": "manek", "ar": "رجل", "en": "man", "fr": "homme", "de": "Mann", "cat": "social", "e": "🧔"}, {"af": "womel", "ar": "امرأة", "en": "woman", "fr": "femme", "de": "Frau", "cat": "social", "e": "👩"}, {"af": "nirel", "ar": "طفل", "en": "child", "fr": "enfant", "de": "Kind", "cat": "social", "e": "🧒"}, {"af": "neighbok", "ar": "جار", "en": "neighbor", "fr": "voisin", "de": "Nachbar", "cat": "social", "e": "🏘️"}, {"af": "strangek", "ar": "غريب", "en": "stranger", "fr": "étranger", "de": "Fremder", "cat": "social", "e": "🤷"}, {"af": "guestek", "ar": "ضيف", "en": "guest", "fr": "invité", "de": "Gast", "cat": "social", "e": "🙋"}, {"af": "orphanek", "ar": "يتيم", "en": "orphan", "fr": "orphelin", "de": "Waise", "cat": "social", "e": "😢"}, {"af": "elderon", "ar": "شيخ", "en": "elder", "fr": "aîné", "de": "Ältester", "cat": "social", "e": "👴"}, {"af": "youthon", "ar": "شاب", "en": "youth", "fr": "jeune", "de": "Jugend", "cat": "social", "e": "🧑"}, {"af": "rexar", "ar": "ملك", "en": "king", "fr": "roi", "de": "König", "cat": "state", "e": "👑"}, {"af": "rexara", "ar": "مملكة", "en": "kingdom", "fr": "royaume", "de": "Königreich", "cat": "state", "e": "🏰"}, {"af": "lexor", "ar": "قانون", "en": "law", "fr": "loi", "de": "Gesetz", "cat": "state", "e": "⚖️"}, {"af": "armek", "ar": "جيش", "en": "army", "fr": "armée", "de": "Armee", "cat": "state", "e": "⚔️"}, {"af": "warok", "ar": "حرب", "en": "war", "fr": "guerre", "de": "Krieg", "cat": "state", "e": "💣"}, {"af": "citra", "ar": "مدينة", "en": "city", "fr": "ville", "de": "Stadt", "cat": "state", "e": "🏙️"}, {"af": "strava", "ar": "شارع", "en": "street", "fr": "rue", "de": "Straße", "cat": "state", "e": "🛣️"}, {"af": "buildon", "ar": "مبنى", "en": "building", "fr": "bâtiment", "de": "Gebäude", "cat": "state", "e": "🏢"}, {"af": "dextor", "ar": "دستور", "en": "constitution", "fr": "constitution", "de": "Verfassung", "cat": "state", "e": "📜"}, {"af": "govek", "ar": "حكومة", "en": "government", "fr": "gouvernement", "de": "Regierung", "cat": "state", "e": "🏛️"}, {"af": "minex", "ar": "وزير", "en": "minister", "fr": "ministre", "de": "Minister", "cat": "state", "e": "👔"}, {"af": "decreekon", "ar": "مرسوم", "en": "decree", "fr": "décret", "de": "Dekret", "cat": "state", "e": "📜"}, {"af": "parlekon", "ar": "برلمان", "en": "parliament", "fr": "parlement", "de": "Parlament", "cat": "state", "e": "🏛️"}, {"af": "judgekon", "ar": "قاضٍ", "en": "judge", "fr": "juge", "de": "Richter", "cat": "state", "e": "⚖️"}, {"af": "courtelon", "ar": "محكمة", "en": "court", "fr": "tribunal", "de": "Gericht", "cat": "state", "e": "⚖️"}, {"af": "prisonek", "ar": "سجن", "en": "prison", "fr": "prison", "de": "Gefängnis", "cat": "state", "e": "🏚️"}, {"af": "policek", "ar": "شرطة", "en": "police", "fr": "police", "de": "Polizei", "cat": "state", "e": "👮"}, {"af": "soldirek", "ar": "جندي", "en": "soldier", "fr": "soldat", "de": "Soldat", "cat": "state", "e": "🪖"}, {"af": "generakon", "ar": "جنرال", "en": "general", "fr": "général", "de": "General", "cat": "state", "e": "⭐"}, {"af": "ambassadon", "ar": "سفير", "en": "ambassador", "fr": "ambassadeur", "de": "Botschafter", "cat": "state", "e": "🤝"}, {"af": "embassyek", "ar": "سفارة", "en": "embassy", "fr": "ambassade", "de": "Botschaft", "cat": "state", "e": "🏛️"}, {"af": "treatyek", "ar": "معاهدة", "en": "treaty", "fr": "traité", "de": "Vertrag", "cat": "state", "e": "📜"}, {"af": "alliancek", "ar": "تحالف", "en": "alliance", "fr": "alliance", "de": "Allianz", "cat": "state", "e": "🤝"}, {"af": "revoluton", "ar": "ثورة", "en": "revolution", "fr": "révolution", "de": "Revolution", "cat": "state", "e": "🔥"}, {"af": "independek", "ar": "استقلال", "en": "independence", "fr": "indépendance", "de": "Unabhängigkeit", "cat": "state", "e": "🕊️"}, {"af": "soveregon", "ar": "سيادة", "en": "sovereignty", "fr": "souveraineté", "de": "Souveränität", "cat": "state", "e": "🌍"}, {"af": "citizenok", "ar": "مواطن", "en": "citizen", "fr": "citoyen", "de": "Bürger", "cat": "state", "e": "🪪"}, {"af": "passportek", "ar": "جواز سفر", "en": "passport", "fr": "passeport", "de": "Reisepass", "cat": "state", "e": "📘"}, {"af": "natinalek", "ar": "جنسية", "en": "nationality", "fr": "nationalité", "de": "Staatsangehörigkeit", "cat": "state", "e": "🪪"}, {"af": "taxekon", "ar": "ضريبة", "en": "tax", "fr": "impôt", "de": "Steuer", "cat": "state", "e": "💰"}, {"af": "budgeton", "ar": "ميزانية", "en": "budget", "fr": "budget", "de": "Budget", "cat": "state", "e": "💰"}, {"af": "treasurek", "ar": "خزينة", "en": "treasury", "fr": "trésor", "de": "Schatzkammer", "cat": "state", "e": "🏦"}, {"af": "electionek", "ar": "انتخابات", "en": "elections", "fr": "élections", "de": "Wahlen", "cat": "state", "e": "🗳️"}, {"af": "flageron", "ar": "علم", "en": "flag", "fr": "drapeau", "de": "Flagge", "cat": "state", "e": "🏴"}, {"af": "anthemon", "ar": "نشيد وطني", "en": "anthem", "fr": "hymne", "de": "Hymne", "cat": "state", "e": "🎵"}, {"af": "sealok", "ar": "ختم", "en": "seal", "fr": "sceau", "de": "Siegel", "cat": "state", "e": "🔏"}, {"af": "thronekon", "ar": "عرش", "en": "throne", "fr": "trône", "de": "Thron", "cat": "state", "e": "👑"}, {"af": "crownok", "ar": "تاج", "en": "crown", "fr": "couronne", "de": "Krone", "cat": "state", "e": "👑"}, {"af": "palacek", "ar": "قصر", "en": "palace", "fr": "palais", "de": "Palast", "cat": "state", "e": "🏰"}, {"af": "ministeryek", "ar": "وزارة", "en": "ministry", "fr": "ministère", "de": "Ministerium", "cat": "state", "e": "🏛️"}, {"af": "allahon", "ar": "الله", "en": "Allah", "fr": "Allah", "de": "Allah", "cat": "religion", "e": "☪️"}, {"af": "islakon", "ar": "الإسلام", "en": "Islam", "fr": "Islam", "de": "Islam", "cat": "religion", "e": "☪️"}, {"af": "muslimek", "ar": "مسلم", "en": "Muslim", "fr": "Musulman", "de": "Muslim", "cat": "religion", "e": "☪️"}, {"af": "quranok", "ar": "القرآن", "en": "Quran", "fr": "Coran", "de": "Koran", "cat": "religion", "e": "📖"}, {"af": "salatek", "ar": "صلاة", "en": "prayer", "fr": "prière", "de": "Gebet", "cat": "religion", "e": "🙏"}, {"af": "soumek", "ar": "صيام", "en": "fasting", "fr": "jeûne", "de": "Fasten", "cat": "religion", "e": "🌙"}, {"af": "zakatek", "ar": "زكاة", "en": "zakat", "fr": "zakat", "de": "Zakat", "cat": "religion", "e": "💰"}, {"af": "hajjok", "ar": "حج", "en": "pilgrimage", "fr": "pèlerinage", "de": "Pilgerfahrt", "cat": "religion", "e": "🕋"}, {"af": "mosquekon", "ar": "مسجد", "en": "mosque", "fr": "mosquée", "de": "Moschee", "cat": "religion", "e": "🕌"}, {"af": "adhanek", "ar": "أذان", "en": "adhan", "fr": "adhan", "de": "Adhan", "cat": "religion", "e": "📢"}, {"af": "imamek", "ar": "إمام", "en": "imam", "fr": "imam", "de": "Imam", "cat": "religion", "e": "🎓"}, {"af": "fatwakon", "ar": "فتوى", "en": "fatwa", "fr": "fatwa", "de": "Fatwa", "cat": "religion", "e": "📜"}, {"af": "halalekon", "ar": "حلال", "en": "halal", "fr": "halal", "de": "Halal", "cat": "religion", "e": "✅"}, {"af": "haramek", "ar": "حرام", "en": "haram", "fr": "haram", "de": "Haram", "cat": "religion", "e": "❌"}, {"af": "jihadek", "ar": "جهاد", "en": "jihad", "fr": "jihad", "de": "Dschihad", "cat": "religion", "e": "⚔️"}, {"af": "wudhuek", "ar": "وضوء", "en": "ablution", "fr": "ablution", "de": "Waschung", "cat": "religion", "e": "💧"}, {"af": "quiblaek", "ar": "قبلة", "en": "qibla", "fr": "qibla", "de": "Qibla", "cat": "religion", "e": "🧭"}, {"af": "ramadonek", "ar": "رمضان", "en": "Ramadan", "fr": "Ramadan", "de": "Ramadan", "cat": "religion", "e": "🌙"}, {"af": "eidek", "ar": "عيد", "en": "Eid", "fr": "Aid", "de": "Eid", "cat": "religion", "e": "🎉"}, {"af": "prophekon", "ar": "نبي", "en": "prophet", "fr": "prophète", "de": "Prophet", "cat": "religion", "e": "⭐"}, {"af": "angelek", "ar": "ملاك", "en": "angel", "fr": "ange", "de": "Engel", "cat": "religion", "e": "😇"}, {"af": "tawbekon", "ar": "توبة", "en": "repentance", "fr": "repentir", "de": "Reue", "cat": "religion", "e": "🙏"}, {"af": "duaakon", "ar": "دعاء", "en": "supplication", "fr": "supplication", "de": "Gebet", "cat": "religion", "e": "🙏"}, {"af": "blessingek", "ar": "بركة", "en": "blessing", "fr": "bénédiction", "de": "Segen", "cat": "religion", "e": "✨"}, {"af": "faithok", "ar": "إيمان", "en": "faith", "fr": "foi", "de": "Glaube", "cat": "religion", "e": "✨"}, {"af": "charityok", "ar": "صدقة", "en": "charity", "fr": "charité", "de": "Almosen", "cat": "religion", "e": "🎁"}, {"af": "shariakon", "ar": "شريعة", "en": "sharia", "fr": "charia", "de": "Scharia", "cat": "religion", "e": "⚖️"}, {"af": "fatihaekon", "ar": "الفاتحة", "en": "Al-Fatiha", "fr": "Al-Fatiha", "de": "Al-Fatiha", "cat": "religion", "e": "📖"}, {"af": "breadekon", "ar": "خبز", "en": "bread", "fr": "pain", "de": "Brot", "cat": "food", "e": "🍞"}, {"af": "riceon", "ar": "أرز", "en": "rice", "fr": "riz", "de": "Reis", "cat": "food", "e": "🍚"}, {"af": "meaton", "ar": "لحم", "en": "meat", "fr": "viande", "de": "Fleisch", "cat": "food", "e": "🥩"}, {"af": "chicekon", "ar": "دجاج", "en": "chicken", "fr": "poulet", "de": "Hähnchen", "cat": "food", "e": "🍗"}, {"af": "eggok", "ar": "بيضة", "en": "egg", "fr": "œuf", "de": "Ei", "cat": "food", "e": "🥚"}, {"af": "milkon", "ar": "حليب", "en": "milk", "fr": "lait", "de": "Milch", "cat": "food", "e": "🥛"}, {"af": "cheeseok", "ar": "جبن", "en": "cheese", "fr": "fromage", "de": "Käse", "cat": "food", "e": "🧀"}, {"af": "buttekon", "ar": "زبدة", "en": "butter", "fr": "beurre", "de": "Butter", "cat": "food", "e": "🧈"}, {"af": "oilek", "ar": "زيت", "en": "oil", "fr": "huile", "de": "Öl", "cat": "food", "e": "🫙"}, {"af": "saltok", "ar": "ملح", "en": "salt", "fr": "sel", "de": "Salz", "cat": "food", "e": "🧂"}, {"af": "sugarok", "ar": "سكر", "en": "sugar", "fr": "sucre", "de": "Zucker", "cat": "food", "e": "🍬"}, {"af": "honeyon", "ar": "عسل", "en": "honey", "fr": "miel", "de": "Honig", "cat": "food", "e": "🍯"}, {"af": "dateson", "ar": "تمر", "en": "dates", "fr": "dattes", "de": "Datteln", "cat": "food", "e": "🌴"}, {"af": "oliveon", "ar": "زيتون", "en": "olives", "fr": "olives", "de": "Oliven", "cat": "food", "e": "🫒"}, {"af": "tomatook", "ar": "طماطم", "en": "tomato", "fr": "tomate", "de": "Tomate", "cat": "food", "e": "🍅"}, {"af": "onionekon", "ar": "بصل", "en": "onion", "fr": "oignon", "de": "Zwiebel", "cat": "food", "e": "🧅"}, {"af": "garlikon", "ar": "ثوم", "en": "garlic", "fr": "ail", "de": "Knoblauch", "cat": "food", "e": "🧄"}, {"af": "zafranok", "ar": "زعفران", "en": "saffron", "fr": "safran", "de": "Safran", "cat": "food", "e": "🌸"}, {"af": "teaon", "ar": "شاي", "en": "tea", "fr": "thé", "de": "Tee", "cat": "food", "e": "🍵"}, {"af": "coffeeon", "ar": "قهوة", "en": "coffee", "fr": "café", "de": "Kaffee", "cat": "food", "e": "☕"}, {"af": "juiceon", "ar": "عصير", "en": "juice", "fr": "jus", "de": "Saft", "cat": "food", "e": "🧃"}, {"af": "soupon", "ar": "شوربة", "en": "soup", "fr": "soupe", "de": "Suppe", "cat": "food", "e": "🍲"}, {"af": "saladon", "ar": "سلطة", "en": "salad", "fr": "salade", "de": "Salat", "cat": "food", "e": "🥗"}, {"af": "deserton", "ar": "حلوى", "en": "dessert", "fr": "dessert", "de": "Dessert", "cat": "food", "e": "🍰"}, {"af": "cakeon", "ar": "كعكة", "en": "cake", "fr": "gâteau", "de": "Kuchen", "cat": "food", "e": "🎂"}, {"af": "restauron", "ar": "مطعم", "en": "restaurant", "fr": "restaurant", "de": "Restaurant", "cat": "food", "e": "🍽️"}, {"af": "kitchekon", "ar": "مطبخ", "en": "kitchen", "fr": "cuisine", "de": "Küche", "cat": "food", "e": "🍳"}, {"af": "marketok", "ar": "سوق", "en": "market", "fr": "marché", "de": "Markt", "cat": "food", "e": "🛒"}, {"af": "doctoron", "ar": "طبيب", "en": "doctor", "fr": "médecin", "de": "Arzt", "cat": "health", "e": "👨‍⚕️"}, {"af": "hospitok", "ar": "مستشفى", "en": "hospital", "fr": "hôpital", "de": "Krankenhaus", "cat": "health", "e": "🏥"}, {"af": "medicinok", "ar": "دواء", "en": "medicine", "fr": "médicament", "de": "Medizin", "cat": "health", "e": "💊"}, {"af": "painok", "ar": "ألم", "en": "pain", "fr": "douleur", "de": "Schmerz", "cat": "health", "e": "😣"}, {"af": "feveron", "ar": "حمى", "en": "fever", "fr": "fièvre", "de": "Fieber", "cat": "health", "e": "🌡️"}, {"af": "woundon", "ar": "جرح", "en": "wound", "fr": "blessure", "de": "Wunde", "cat": "health", "e": "🩹"}, {"af": "operakon", "ar": "عملية جراحية", "en": "surgery", "fr": "chirurgie", "de": "Operation", "cat": "health", "e": "🏥"}, {"af": "nursekon", "ar": "ممرض", "en": "nurse", "fr": "infirmier", "de": "Krankenpfleger", "cat": "health", "e": "👩‍⚕️"}, {"af": "pharmacek", "ar": "صيدلية", "en": "pharmacy", "fr": "pharmacie", "de": "Apotheke", "cat": "health", "e": "💊"}, {"af": "vaccineok", "ar": "لقاح", "en": "vaccine", "fr": "vaccin", "de": "Impfstoff", "cat": "health", "e": "💉"}, {"af": "diseaseok", "ar": "مرض", "en": "disease", "fr": "maladie", "de": "Krankheit", "cat": "health", "e": "🤒"}, {"af": "curekon", "ar": "علاج", "en": "cure", "fr": "guérison", "de": "Heilung", "cat": "health", "e": "💉"}, {"af": "pregnantok", "ar": "حامل", "en": "pregnant", "fr": "enceinte", "de": "schwanger", "cat": "health", "e": "🤰"}, {"af": "birthon", "ar": "ولادة", "en": "birth", "fr": "naissance", "de": "Geburt", "cat": "health", "e": "👶"}, {"af": "deathon", "ar": "وفاة", "en": "death", "fr": "mort", "de": "Tod", "cat": "health", "e": "💀"}, {"af": "schoolon", "ar": "مدرسة", "en": "school", "fr": "école", "de": "Schule", "cat": "education", "e": "🏫"}, {"af": "universek", "ar": "جامعة", "en": "university", "fr": "université", "de": "Universität", "cat": "education", "e": "🎓"}, {"af": "teacherok", "ar": "معلم", "en": "teacher", "fr": "professeur", "de": "Lehrer", "cat": "education", "e": "👩‍🏫"}, {"af": "studentok", "ar": "طالب", "en": "student", "fr": "étudiant", "de": "Student", "cat": "education", "e": "🎒"}, {"af": "lessionok", "ar": "درس", "en": "lesson", "fr": "leçon", "de": "Lektion", "cat": "education", "e": "📝"}, {"af": "examon", "ar": "امتحان", "en": "exam", "fr": "examen", "de": "Prüfung", "cat": "education", "e": "📋"}, {"af": "gradeon", "ar": "درجة", "en": "grade", "fr": "note", "de": "Note", "cat": "education", "e": "📊"}, {"af": "diplomaok", "ar": "دبلوما", "en": "diploma", "fr": "diplôme", "de": "Diplom", "cat": "education", "e": "🎓"}, {"af": "scienceon", "ar": "علم", "en": "science", "fr": "science", "de": "Wissenschaft", "cat": "education", "e": "🔬"}, {"af": "mathon", "ar": "رياضيات", "en": "mathematics", "fr": "mathématiques", "de": "Mathematik", "cat": "education", "e": "➕"}, {"af": "historyon", "ar": "تاريخ", "en": "history", "fr": "histoire", "de": "Geschichte", "cat": "education", "e": "🏛️"}, {"af": "languagok", "ar": "لغة", "en": "language", "fr": "langue", "de": "Sprache", "cat": "education", "e": "🗣️"}, {"af": "artson", "ar": "فنون", "en": "arts", "fr": "arts", "de": "Kunst", "cat": "education", "e": "🎨"}, {"af": "musicon", "ar": "موسيقى", "en": "music", "fr": "musique", "de": "Musik", "cat": "education", "e": "🎵"}, {"af": "libraron", "ar": "مكتبة", "en": "library", "fr": "bibliothèque", "de": "Bibliothek", "cat": "education", "e": "📚"}, {"af": "penon", "ar": "قلم", "en": "pen", "fr": "stylo", "de": "Stift", "cat": "education", "e": "✏️"}, {"af": "paperon", "ar": "ورق", "en": "paper", "fr": "papier", "de": "Papier", "cat": "education", "e": "📄"}, {"af": "bookenon", "ar": "كتاب", "en": "book", "fr": "livre", "de": "Buch", "cat": "education", "e": "📚"}, {"af": "knowledgok", "ar": "معرفة", "en": "knowledge", "fr": "connaissance", "de": "Wissen", "cat": "education", "e": "🧠"}, {"af": "wisdomok", "ar": "حكمة", "en": "wisdom", "fr": "sagesse", "de": "Weisheit", "cat": "education", "e": "🦉"}, {"af": "certificaok", "ar": "شهادة", "en": "certificate", "fr": "certificat", "de": "Zeugnis", "cat": "education", "e": "📜"}, {"af": "computerok", "ar": "حاسوب", "en": "computer", "fr": "ordinateur", "de": "Computer", "cat": "tech", "e": "💻"}, {"af": "phoneon", "ar": "هاتف", "en": "phone", "fr": "téléphone", "de": "Telefon", "cat": "tech", "e": "📱"}, {"af": "interneton", "ar": "إنترنت", "en": "internet", "fr": "internet", "de": "Internet", "cat": "tech", "e": "🌐"}, {"af": "screenekon", "ar": "شاشة", "en": "screen", "fr": "écran", "de": "Bildschirm", "cat": "tech", "e": "🖥️"}, {"af": "cameraekon", "ar": "كاميرا", "en": "camera", "fr": "caméra", "de": "Kamera", "cat": "tech", "e": "📷"}, {"af": "radiokon", "ar": "راديو", "en": "radio", "fr": "radio", "de": "Radio", "cat": "tech", "e": "📻"}, {"af": "televison", "ar": "تلفاز", "en": "television", "fr": "télévision", "de": "Fernseher", "cat": "tech", "e": "📺"}, {"af": "electricok", "ar": "كهرباء", "en": "electricity", "fr": "électricité", "de": "Elektrizität", "cat": "tech", "e": "⚡"}, {"af": "energyon", "ar": "طاقة", "en": "energy", "fr": "énergie", "de": "Energie", "cat": "tech", "e": "💡"}, {"af": "machineon", "ar": "آلة", "en": "machine", "fr": "machine", "de": "Maschine", "cat": "tech", "e": "⚙️"}, {"af": "vehicleok", "ar": "مركبة", "en": "vehicle", "fr": "véhicule", "de": "Fahrzeug", "cat": "tech", "e": "🚗"}, {"af": "shipon", "ar": "سفينة", "en": "ship", "fr": "navire", "de": "Schiff", "cat": "tech", "e": "🚢"}, {"af": "planeon", "ar": "طائرة", "en": "airplane", "fr": "avion", "de": "Flugzeug", "cat": "tech", "e": "✈️"}, {"af": "trainekon", "ar": "قطار", "en": "train", "fr": "train", "de": "Zug", "cat": "tech", "e": "🚂"}, {"af": "caron", "ar": "سيارة", "en": "car", "fr": "voiture", "de": "Auto", "cat": "tech", "e": "🚗"}, {"af": "rocketok", "ar": "صاروخ", "en": "rocket", "fr": "fusée", "de": "Rakete", "cat": "tech", "e": "🚀"}, {"af": "weaponok", "ar": "سلاح", "en": "weapon", "fr": "arme", "de": "Waffe", "cat": "tech", "e": "⚔️"}, {"af": "shieldon", "ar": "درع", "en": "shield", "fr": "bouclier", "de": "Schild", "cat": "tech", "e": "🛡️"}, {"af": "joyekon", "ar": "فرح", "en": "joy", "fr": "joie", "de": "Freude", "cat": "emotions", "e": "😊"}, {"af": "sorrowok", "ar": "حزن", "en": "sorrow", "fr": "tristesse", "de": "Trauer", "cat": "emotions", "e": "😢"}, {"af": "fearok", "ar": "خوف", "en": "fear", "fr": "peur", "de": "Angst", "cat": "emotions", "e": "😨"}, {"af": "hopeon", "ar": "أمل", "en": "hope", "fr": "espoir", "de": "Hoffnung", "cat": "emotions", "e": "🌟"}, {"af": "prideon", "ar": "كبرياء", "en": "pride", "fr": "fierté", "de": "Stolz", "cat": "emotions", "e": "😤"}, {"af": "shameon", "ar": "خجل", "en": "shame", "fr": "honte", "de": "Scham", "cat": "emotions", "e": "😳"}, {"af": "angeron", "ar": "غضب", "en": "anger", "fr": "colère", "de": "Zorn", "cat": "emotions", "e": "😡"}, {"af": "loveon", "ar": "حب", "en": "love", "fr": "amour", "de": "Liebe", "cat": "emotions", "e": "❤️"}, {"af": "hateon", "ar": "كره", "en": "hate", "fr": "haine", "de": "Hass", "cat": "emotions", "e": "😠"}, {"af": "envyon", "ar": "حسد", "en": "envy", "fr": "envie", "de": "Neid", "cat": "emotions", "e": "😒"}, {"af": "jealouok", "ar": "غيرة", "en": "jealousy", "fr": "jalousie", "de": "Eifersucht", "cat": "emotions", "e": "😤"}, {"af": "lonelyon", "ar": "وحدة", "en": "loneliness", "fr": "solitude", "de": "Einsamkeit", "cat": "emotions", "e": "😔"}, {"af": "couragok", "ar": "شجاعة", "en": "courage", "fr": "courage", "de": "Mut", "cat": "emotions", "e": "🦁"}, {"af": "anxietyon", "ar": "قلق", "en": "anxiety", "fr": "anxiété", "de": "Angst", "cat": "emotions", "e": "😰"}, {"af": "peacefulok", "ar": "طمأنينة", "en": "peace of mind", "fr": "sérénité", "de": "Seelenfrieden", "cat": "emotions", "e": "😌"}, {"af": "gratitudon", "ar": "امتنان", "en": "gratitude", "fr": "gratitude", "de": "Dankbarkeit", "cat": "emotions", "e": "🙏"}, {"af": "regretok", "ar": "ندم", "en": "regret", "fr": "regret", "de": "Reue", "cat": "emotions", "e": "😔"}, {"af": "surprisok", "ar": "مفاجأة", "en": "surprise", "fr": "surprise", "de": "Überraschung", "cat": "emotions", "e": "😲"}, {"af": "disgustok", "ar": "اشمئزاز", "en": "disgust", "fr": "dégoût", "de": "Ekel", "cat": "emotions", "e": "🤢"}, {"af": "excitemok", "ar": "حماس", "en": "excitement", "fr": "enthousiasme", "de": "Begeisterung", "cat": "emotions", "e": "🎉"}, {"af": "moneyon", "ar": "مال", "en": "money", "fr": "argent", "de": "Geld", "cat": "economy", "e": "💰"}, {"af": "priceok", "ar": "سعر", "en": "price", "fr": "prix", "de": "Preis", "cat": "economy", "e": "💲"}, {"af": "payok", "ar": "يدفع", "en": "pay", "fr": "payer", "de": "zahlen", "cat": "economy", "e": "💳"}, {"af": "buyekon", "ar": "يشتري", "en": "buy", "fr": "acheter", "de": "kaufen", "cat": "economy", "e": "🛒"}, {"af": "sellekon", "ar": "يبيع", "en": "sell", "fr": "vendre", "de": "verkaufen", "cat": "economy", "e": "🏷️"}, {"af": "profitok", "ar": "ربح", "en": "profit", "fr": "profit", "de": "Gewinn", "cat": "economy", "e": "📈"}, {"af": "losseon", "ar": "خسارة", "en": "loss", "fr": "perte", "de": "Verlust", "cat": "economy", "e": "📉"}, {"af": "debtok", "ar": "دين", "en": "debt", "fr": "dette", "de": "Schuld", "cat": "economy", "e": "💸"}, {"af": "bankon", "ar": "بنك", "en": "bank", "fr": "banque", "de": "Bank", "cat": "economy", "e": "🏦"}, {"af": "investok", "ar": "استثمار", "en": "investment", "fr": "investissement", "de": "Investition", "cat": "economy", "e": "📊"}, {"af": "exportok", "ar": "تصدير", "en": "export", "fr": "export", "de": "Export", "cat": "economy", "e": "📦"}, {"af": "importok", "ar": "استيراد", "en": "import", "fr": "import", "de": "Import", "cat": "economy", "e": "📥"}, {"af": "contractok", "ar": "عقد", "en": "contract", "fr": "contrat", "de": "Vertrag", "cat": "economy", "e": "📝"}, {"af": "propertyok", "ar": "ملكية", "en": "property", "fr": "propriété", "de": "Eigentum", "cat": "economy", "e": "🏠"}, {"af": "factoryon", "ar": "مصنع", "en": "factory", "fr": "usine", "de": "Fabrik", "cat": "economy", "e": "🏭"}, {"af": "farmon", "ar": "مزرعة", "en": "farm", "fr": "ferme", "de": "Bauernhof", "cat": "economy", "e": "🌾"}, {"af": "harveston", "ar": "حصاد", "en": "harvest", "fr": "récolte", "de": "Ernte", "cat": "economy", "e": "🌾"}, {"af": "tradon", "ar": "تجارة", "en": "trade", "fr": "commerce", "de": "Handel", "cat": "economy", "e": "🤝"}, {"af": "kå", "ar": "و", "en": "and", "fr": "et", "de": "und", "cat": "connectors", "e": "➕"}, {"af": "lak", "ar": "لكن", "en": "but", "fr": "mais", "de": "aber", "cat": "connectors", "e": "↔️"}, {"af": "biko", "ar": "لأن", "en": "because", "fr": "parce que", "de": "weil", "cat": "connectors", "e": "💡"}, {"af": "oro", "ar": "أو", "en": "or", "fr": "ou", "de": "oder", "cat": "connectors", "e": "🔀"}, {"af": "ifa", "ar": "إذا", "en": "if", "fr": "si", "de": "wenn", "cat": "connectors", "e": "❓"}, {"af": "therfok", "ar": "لذلك", "en": "therefore", "fr": "donc", "de": "daher", "cat": "connectors", "e": "➡️"}, {"af": "althok", "ar": "رغم ذلك", "en": "although", "fr": "bien que", "de": "obwohl", "cat": "connectors", "e": "↔️"}, {"af": "whenek", "ar": "عندما", "en": "when", "fr": "quand", "de": "wenn", "cat": "connectors", "e": "⏰"}, {"af": "untilok", "ar": "حتى", "en": "until", "fr": "jusque", "de": "bis", "cat": "connectors", "e": "⏳"}, {"af": "sinceok", "ar": "منذ", "en": "since", "fr": "depuis", "de": "seit", "cat": "connectors", "e": "📅"}, {"af": "whileok", "ar": "بينما", "en": "while", "fr": "pendant que", "de": "während", "cat": "connectors", "e": "↔️"}, {"af": "enka", "ar": "هل", "en": "is / are", "fr": "est-ce que", "de": "ist", "cat": "questions", "e": "❓"}, {"af": "manu", "ar": "من", "en": "who", "fr": "qui", "de": "wer", "cat": "questions", "e": "🙋"}, {"af": "kifa", "ar": "كيف", "en": "how", "fr": "comment", "de": "wie", "cat": "questions", "e": "🤔"}, {"af": "mata", "ar": "متى", "en": "when", "fr": "quand", "de": "wann", "cat": "questions", "e": "⏰"}, {"af": "ayna", "ar": "أين", "en": "where", "fr": "ou", "de": "wo", "cat": "questions", "e": "📍"}, {"af": "limaza", "ar": "لماذا", "en": "why", "fr": "pourquoi", "de": "warum", "cat": "questions", "e": "💭"}, {"af": "mada", "ar": "ماذا", "en": "what", "fr": "quoi", "de": "was", "cat": "questions", "e": "❓"}, {"af": "howmuchok", "ar": "كم كمية", "en": "how much", "fr": "combien", "de": "wie viel", "cat": "questions", "e": "💰"}, {"af": "howmanok", "ar": "كم عدد", "en": "how many", "fr": "combien de", "de": "wie viele", "cat": "questions", "e": "🔢"}, {"af": "whichok", "ar": "أي", "en": "which", "fr": "lequel", "de": "welches", "cat": "questions", "e": "🔀"}, {"af": "gaho", "ar": "هذا", "en": "this (m.)", "fr": "ce", "de": "dieser", "cat": "demonstratives", "e": "👆"}, {"af": "dafo", "ar": "هذه", "en": "this (f.)", "fr": "cette", "de": "diese", "cat": "demonstratives", "e": "👆"}, {"af": "ilpo", "ar": "هاذان", "en": "these two (m.)", "fr": "ces deux", "de": "diese zwei", "cat": "demonstratives", "e": "👆"}, {"af": "hago", "ar": "هاتان", "en": "these two (f.)", "fr": "ces deux", "de": "diese zwei", "cat": "demonstratives", "e": "👆"}, {"af": "sparada", "ar": "هؤلاء", "en": "these", "fr": "ceux-ci", "de": "diese", "cat": "demonstratives", "e": "👆"}, {"af": "zefra", "ar": "ذاك", "en": "that", "fr": "celui-là", "de": "jener", "cat": "demonstratives", "e": "👉"}, {"af": "zefrai", "ar": "أولئك", "en": "those", "fr": "ceux-là", "de": "jene", "cat": "demonstratives", "e": "👉"}, {"af": "bi", "ar": "بـ", "en": "with", "fr": "avec", "de": "mit", "cat": "prepositions", "e": "🔗"}, {"af": "fi", "ar": "في", "en": "in", "fr": "dans", "de": "in", "cat": "prepositions", "e": "📍"}, {"af": "ila", "ar": "إلى", "en": "to", "fr": "vers", "de": "zu", "cat": "prepositions", "e": "➡️"}, {"af": "min", "ar": "من", "en": "from", "fr": "de", "de": "von", "cat": "prepositions", "e": "⬅️"}, {"af": "ala", "ar": "على", "en": "on", "fr": "sur", "de": "auf", "cat": "prepositions", "e": "⬆️"}, {"af": "underon", "ar": "تحت", "en": "under", "fr": "sous", "de": "unter", "cat": "prepositions", "e": "⬇️"}, {"af": "abovon", "ar": "فوق", "en": "above", "fr": "au-dessus", "de": "über", "cat": "prepositions", "e": "⬆️"}, {"af": "betwenok", "ar": "بين", "en": "between", "fr": "entre", "de": "zwischen", "cat": "prepositions", "e": "↔️"}, {"af": "withoutek", "ar": "بدون", "en": "without", "fr": "sans", "de": "ohne", "cat": "prepositions", "e": "🚫"}, {"af": "againsok", "ar": "ضد", "en": "against", "fr": "contre", "de": "gegen", "cat": "prepositions", "e": "⚔️"}, {"af": "throughok", "ar": "خلال", "en": "through", "fr": "à travers", "de": "durch", "cat": "prepositions", "e": "➡️"}, {"af": "arounok", "ar": "حول", "en": "around", "fr": "autour", "de": "um", "cat": "prepositions", "e": "🔄"}, {"af": "Boko", "ar": "شكراً", "en": "thank you", "fr": "merci", "de": "danke", "cat": "greet", "e": "🙏"}, {"af": "Noesa", "ar": "تفضل", "en": "here you go / please", "fr": "je vous en prie", "de": "bitte", "cat": "greet", "e": "🤲"}, {"af": "Polita", "ar": "شكراً", "en": "thanks", "fr": "merci", "de": "danke", "cat": "greet", "e": "😊"}, {"af": "Savron", "ar": "يدعم / يساند", "en": "support", "fr": "soutenir", "de": "unterstützen", "cat": "verbs", "e": "🤝"}, {"af": "Súrok", "ar": "مستقيم / مباشر", "en": "straight", "fr": "droit", "de": "gerade", "cat": "adj", "e": "📏"}, {"af": "Valdoz", "ar": "رجل نبيل", "en": "gentleman", "fr": "gentilhomme", "de": "Kavalier", "cat": "social", "e": "🎩"}, {"af": "Gushen", "ar": "عنيد", "en": "stubborn", "fr": "têtu", "de": "stur", "cat": "adj", "e": "😤"}, {"af": "Spechava", "ar": "إلى اللقاء", "en": "see you soon", "fr": "à bientôt", "de": "bis bald", "cat": "greet", "e": "👋"}, {"af": "Desportivo", "ar": "الرياضة", "en": "sports", "fr": "sport", "de": "Sport", "cat": "general", "e": "⚽"}]</script>
+</head>
+<body>
+
+<div id="lang-screen">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+    <div class="flag-bar-ls"></div>
+    <div class="ls-title">Lisan / لِسان</div>
+    <div class="ls-sub">تعلم اللغة الرسمية لمملكة أفريقستان العربية الإسلامية — v7.3<br>Learn the Official Language of Africistan Kingdom</div>
+  </div>
+  <div class="ls-grid">
+    <button class="ls-btn" onclick="selectLang('ar')"><div class="ls-flag">🇸🇦</div><div class="ls-name">العربية</div><div class="ls-sub2">تعلم من العربية</div></button>
+    <button class="ls-btn" onclick="selectLang('en')"><div class="ls-flag">🇬🇧</div><div class="ls-name">English</div><div class="ls-sub2">Learn from English</div></button>
+    <button class="ls-btn" onclick="selectLang('fr')"><div class="ls-flag">🇫🇷</div><div class="ls-name">Français</div><div class="ls-sub2">Apprendre le Français</div></button>
+    <button class="ls-btn" onclick="selectLang('de')"><div class="ls-flag">🇩🇪</div><div class="ls-name">Deutsch</div><div class="ls-sub2">Auf Deutsch lernen</div></button>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+<header class="header">
+  <div class="brand"><div class="flag-bar"></div><div><div class="brand-name" id="h-title">لِسان</div><div class="brand-sub" id="h-sub">v7.3</div></div></div>
+  <div class="header-r">
+    <button class="lang-pill" onclick="backToLang()" id="lang-btn">🇸🇦</button>
+    <div class="stat g">⭐ <span id="xp">0</span></div>
+    <div class="stat f">🔥 <span id="streak">0</span></div>
+  </div>
+</header>
+<div class="nav-wrap"><div class="nav-tabs" id="nav-tabs"></div></div>
+<div class="content">
+  <div class="section active" id="sec-vocab">
+    <div class="sec-hdr"><div class="sec-title" id="t-vocab">📚</div><div class="sec-count" id="vocab-count"></div></div>
+    <div class="filter-row" id="cat-filter"></div>
+    <div class="vocab-grid" id="vocab-grid"></div>
+  </div>
+  <div class="section" id="sec-quiz">
+    <div class="sec-title" id="t-quiz" style="margin-bottom:18px;">🎯</div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta"><div class="q-prog"><div class="q-fill" id="q-fill" style="width:0%"></div></div><div class="q-lbl" id="q-lbl">0/10</div><div class="q-sc">✅ <span id="q-sc">0</span></div></div>
+      <div class="quiz-card"><div class="q-type" id="q-type">—</div><div class="q-question" id="q-q">—</div><div class="q-hint" id="q-hint"></div></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-fb" id="quiz-fb"></div>
+      <button class="next-btn" id="next-btn" onclick="quizAction()">▶</button>
+    </div>
+  </div>
+  <div class="section" id="sec-grammar"><div class="sec-title" id="t-gram" style="margin-bottom:18px;">📖</div><div id="gram-content"></div></div>
+  <div class="section" id="sec-numbers">
+    <div class="sec-title" id="t-nums" style="margin-bottom:18px;">🔢</div>
+    <div class="nums-grid" id="nums-grid"></div>
+    <div class="gram-card" style="margin-top:16px;"><div class="gram-title" id="nums-rule">📐</div><div class="example" style="direction:ltr;text-align:left;"><div class="ex-af">11=deska-ka · 12=deska-duv · 20=duv-deska · 30=tren-deska</div><div class="ex-af">100=sento · 1000=milo</div></div></div>
+  </div>
+  <div class="section" id="sec-builder">
+    <div class="sec-title" id="t-build" style="margin-bottom:18px;">🏗️</div>
+    <div class="ch-box"><div class="ch-lbl" id="ch-lbl">:</div><div class="ch-text" id="ch-text">—</div></div>
+    <div class="word-bank" id="word-bank"></div>
+    <div class="sentence-area" id="sentence-area"></div>
+    <div class="builder-actions"><button class="btn-clear" onclick="clearBuilder()">🗑️</button><button class="btn-check" id="check-btn" onclick="checkBuilder()">✅</button><button class="btn-nxt" id="next-ch-btn" onclick="nextChallenge()">▶</button></div>
+    <div class="builder-fb" id="builder-fb"></div>
+  </div>
+  <div class="section" id="sec-dict">
+    <div class="sec-title" id="t-dict" style="margin-bottom:18px;">🔍</div>
+    <div class="search-box"><input class="search-input" id="search-input" oninput="searchDict()"><span class="search-icon">🔍</span></div>
+    <div id="dict-count" style="font-size:0.76rem;color:var(--tdd);margin-bottom:10px;"></div>
+    <div class="vocab-grid" id="dict-grid"></div>
+  </div>
+  <div class="section" id="sec-kids">
+    <div class="kids-mode">
+      <div class="kids-title" id="kids-title">🌟</div>
+      <div class="kids-tabs" id="kids-tabs"></div>
+      <div id="k-animals"><div class="kids-cards" id="ka-grid"></div></div>
+      <div id="k-colors" style="display:none"><div class="kids-cards" id="kc-grid"></div></div>
+      <div id="k-numbers" style="display:none"><div class="kids-cards" id="kn-grid"></div></div>
+      <div id="k-greet" style="display:none"><div class="kids-cards" id="kg-grid"></div></div>
+      <div id="k-quiz" style="display:none">
+        <div class="k-stars" id="k-stars"></div>
+        <div class="kids-quiz-card"><div class="kq-q" id="kq-q">?</div><div class="kq-h" id="kq-h"></div></div>
+        <div class="kids-opts" id="k-opts"></div>
+        <button class="kids-next-btn" id="k-next" onclick="kNext()">▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal"><div class="modal-star" id="m-star">🏆</div><div class="modal-title" id="m-title"></div><div class="modal-body" id="m-body"></div><button class="modal-btn" id="m-btn" onclick="closeModal()"></button></div>
+</div>
+
+<script>
+// Load vocab safely from JSON script tag
+const VOCAB = JSON.parse(document.getElementById('vocab-data').textContent);
+
+const NUMBERS=[{n:0,af:"zer"},{n:1,af:"ka"},{n:2,af:"duv"},{n:3,af:"tren"},{n:4,af:"kvarn"},{n:5,af:"sinka"},{n:6,af:"sesh"},{n:7,af:"sevan"},{n:8,af:"okran"},{n:9,af:"novan"},{n:10,af:"deska"},{n:100,af:"sento"},{n:1000,af:"milo"}];
+
+const LANGS={
+  ar:{dir:"rtl",flag:"🇸🇦",name:"العربية",title:"لِسان",sub:"اللغة الأفريقستانية — v7.3",tabs:["📚 المفردات","🎯 اختبار","📖 القواعد","🔢 الأرقام","🏗️ الجمل","🔍 القاموس","🌟 للأطفال"],all:"الكل",words:" كلمة",search:"ابحث بالأفريقستانية أو العربية...",secTitles:["📚 المفردات","🎯 اختبر نفسك","📖 القواعد","🔢 الأرقام","🏗️ بناء الجملة","🔍 القاموس"],translate:"ترجم:",yourSent:"جملتك:",start:"▶ ابدأ الاختبار",next:"التالي ▶",result:"🏆 النتيجة",correct:"✅ ممتاز! +10 XP",wrong:"❌ الصواب: ",check:"✅ تحقق",nextCh:"التالي ▶",great:"ممتاز!",good:"جيد جداً!",cont:"استمر!",restart:"إعادة الاختبار 🔄",quizType:["أفريقستاني → عربي","عربي → أفريقستاني"],kTitle:"🌟 تعلم الأفريقستانية 🌟",kTabs:["🐾 حيوانات","🎨 ألوان","🔢 أرقام","👋 تحيات","🎯 العب!"],kMean:"ما معنى هذه الكلمة؟",kStart:"▶ ابدأ!",kNext:"التالي ▶",kDone:"🎉 أحسنت!",kFin:"انتهى!",kAgain:"🔄 مرة أخرى",numsRule:"📐 الأرقام المركبة",builderFbOk:"✅ ممتاز! +15 XP",field:"ar"},
+  en:{dir:"ltr",flag:"🇬🇧",name:"English",title:"Lisan",sub:"Africistani Language — v7.3",tabs:["📚 Vocabulary","🎯 Quiz","📖 Grammar","🔢 Numbers","🏗️ Builder","🔍 Dictionary","🌟 Kids"],all:"All",words:" words",search:"Search Africistani or English...",secTitles:["📚 Vocabulary","🎯 Test Yourself","📖 Grammar","🔢 Numbers","🏗️ Sentence Builder","🔍 Dictionary"],translate:"Translate:",yourSent:"Your sentence:",start:"▶ Start Quiz",next:"Next ▶",result:"🏆 Results",correct:"✅ Excellent! +10 XP",wrong:"❌ Correct: ",check:"✅ Check",nextCh:"Next ▶",great:"Excellent!",good:"Good Job!",cont:"Keep Going!",restart:"Try Again 🔄",quizType:["Africistani → English","English → Africistani"],kTitle:"🌟 Learn Africistani! 🌟",kTabs:["🐾 Animals","🎨 Colors","🔢 Numbers","👋 Greetings","🎯 Play!"],kMean:"What does this word mean?",kStart:"▶ Start!",kNext:"Next ▶",kDone:"🎉 Well Done!",kFin:"Quiz done!",kAgain:"🔄 Play Again",numsRule:"📐 Compound Numbers",builderFbOk:"✅ Excellent! +15 XP",field:"en"},
+  fr:{dir:"ltr",flag:"🇫🇷",name:"Français",title:"Lisan",sub:"Langue Africistanaise — v7.3",tabs:["📚 Vocabulaire","🎯 Quiz","📖 Grammaire","🔢 Chiffres","🏗️ Phrases","🔍 Dictionnaire","🌟 Enfants"],all:"Tout",words:" mots",search:"Rechercher en Africistanais...",secTitles:["📚 Vocabulaire","🎯 Testez-vous","📖 Grammaire","🔢 Chiffres","🏗️ Construire","🔍 Dictionnaire"],translate:"Traduisez:",yourSent:"Votre phrase:",start:"▶ Commencer",next:"Suivant ▶",result:"🏆 Résultats",correct:"✅ Excellent! +10 XP",wrong:"❌ Correct: ",check:"✅ Vérifier",nextCh:"Suivant ▶",great:"Excellent!",good:"Bien joué!",cont:"Continuez!",restart:"Recommencer 🔄",quizType:["Africistanais → Français","Français → Africistanais"],kTitle:"🌟 Apprendre Africistanais! 🌟",kTabs:["🐾 Animaux","🎨 Couleurs","🔢 Chiffres","👋 Salutations","🎯 Jouer!"],kMean:"Que signifie ce mot?",kStart:"▶ Commencer!",kNext:"Suivant ▶",kDone:"🎉 Bravo!",kFin:"Quiz terminé!",kAgain:"🔄 Rejouer",numsRule:"📐 Nombres Composés",builderFbOk:"✅ Excellent! +15 XP",field:"fr"},
+  de:{dir:"ltr",flag:"🇩🇪",name:"Deutsch",title:"Lisan",sub:"Africistandische Sprache — v7.3",tabs:["📚 Vokabular","🎯 Quiz","📖 Grammatik","🔢 Zahlen","🏗️ Sätze","🔍 Wörterbuch","🌟 Kinder"],all:"Alle",words:" Wörter",search:"Auf Africistandisch suchen...",secTitles:["📚 Vokabular","🎯 Teste dich","📖 Grammatik","🔢 Zahlen","🏗️ Satzbausteine","🔍 Wörterbuch"],translate:"Übersetzen:",yourSent:"Dein Satz:",start:"▶ Quiz starten",next:"Weiter ▶",result:"🏆 Ergebnis",correct:"✅ Ausgezeichnet! +10 XP",wrong:"❌ Richtig: ",check:"✅ Prüfen",nextCh:"Weiter ▶",great:"Ausgezeichnet!",good:"Gut gemacht!",cont:"Weiter so!",restart:"Nochmal 🔄",quizType:["Africistandisch → Deutsch","Deutsch → Africistandisch"],kTitle:"🌟 Africistandisch lernen! 🌟",kTabs:["🐾 Tiere","🎨 Farben","🔢 Zahlen","👋 Begrüßung","🎯 Spielen!"],kMean:"Was bedeutet dieses Wort?",kStart:"▶ Start!",kNext:"Weiter ▶",kDone:"🎉 Toll!",kFin:"Quiz beendet!",kAgain:"🔄 Nochmal",numsRule:"📐 Zusammengesetzte Zahlen",builderFbOk:"✅ Ausgezeichnet! +15 XP",field:"de"}
+};
+
+const CATS_LABELS={
+  ar:{general:"عام",greet:"تحيات",family:"عائلة",social:"اجتماعي",body:"جسم",nature:"طبيعة",geo:"جغرافيا",animals:"حيوانات",verbs:"أفعال",adj:"صفات",colors:"ألوان",time:"زمان",place:"مكان",state:"دولة",religion:"دين",food:"طعام",health:"صحة",education:"تعليم",tech:"تكنولوجيا",emotions:"مشاعر",economy:"اقتصاد",connectors:"روابط",pronouns:"ضمائر",questions:"استفهام",demonstratives:"إشارة",prepositions:"حروف جر",grammar:"قواعد"},
+  en:{general:"General",greet:"Greetings",family:"Family",social:"Social",body:"Body",nature:"Nature",geo:"Geography",animals:"Animals",verbs:"Verbs",adj:"Adjectives",colors:"Colors",time:"Time",place:"Place",state:"State",religion:"Religion",food:"Food",health:"Health",education:"Education",tech:"Technology",emotions:"Emotions",economy:"Economy",connectors:"Connectors",pronouns:"Pronouns",questions:"Questions",demonstratives:"Demonstratives",prepositions:"Prepositions",grammar:"Grammar"},
+  fr:{general:"Général",greet:"Salutations",family:"Famille",social:"Social",body:"Corps",nature:"Nature",geo:"Géographie",animals:"Animaux",verbs:"Verbes",adj:"Adjectifs",colors:"Couleurs",time:"Temps",place:"Lieu",state:"État",religion:"Religion",food:"Nourriture",health:"Santé",education:"Éducation",tech:"Technologie",emotions:"Émotions",economy:"Économie",connectors:"Connecteurs",pronouns:"Pronoms",questions:"Questions",demonstratives:"Démonstratifs",prepositions:"Prépositions",grammar:"Grammaire"},
+  de:{general:"Allgemein",greet:"Begrüßung",family:"Familie",social:"Sozial",body:"Körper",nature:"Natur",geo:"Geographie",animals:"Tiere",verbs:"Verben",adj:"Adjektive",colors:"Farben",time:"Zeit",place:"Ort",state:"Staat",religion:"Religion",food:"Essen",health:"Gesundheit",education:"Bildung",tech:"Technologie",emotions:"Gefühle",economy:"Wirtschaft",connectors:"Verbinder",pronouns:"Pronomen",questions:"Fragen",demonstratives:"Demonstrativa",prepositions:"Präpositionen",grammar:"Grammatik"}
+};
+
+const CHALLENGES={
+  ar:[{q:"أنا أذهب الآن",ans:["mi","nozalinde"],words:["mi","tu","nozalinde","dozalinde","noxa","tomar","lo"]},{q:"هو يفكر",ans:["lo","nofinka"],words:["lo","la","nofinka","tafinka","mi","tu","nemi"]},{q:"نحن نبني المملكة",ans:["nemi","nobrakto","rexara"],words:["nemi","nelo","nobrakto","tabrakto","rexara","citra","mi"]},{q:"هل تذهب؟",ans:["enka","tu","nozalinde"],words:["enka","tu","lo","nozalinde","dozalinde","mi","FA"]},{q:"الملك قوي",ans:["rexar","kruza"],words:["rexar","rexara","kruza","belko","zekwi","krul","mi"]},{q:"أنا أصلي",ans:["mi","nopreyok"],words:["mi","tu","nopreyok","dopreyok","lo","la","nemi"]},{q:"هي تغني",ans:["la","nosingelon"],words:["la","lo","nosingelon","dosingelon","mi","tu","nemi"]},{q:"المدرسة جديدة",ans:["schoolon","novek"],words:["schoolon","universek","novek","oldek","krul","minel","mi"]}],
+  en:[{q:"I go now",ans:["mi","nozalinde"],words:["mi","tu","nozalinde","dozalinde","noxa","tomar","lo"]},{q:"He thinks",ans:["lo","nofinka"],words:["lo","la","nofinka","tafinka","mi","tu","nemi"]},{q:"We build the kingdom",ans:["nemi","nobrakto","rexara"],words:["nemi","nelo","nobrakto","tabrakto","rexara","citra","mi"]},{q:"Are you going?",ans:["enka","tu","nozalinde"],words:["enka","tu","lo","nozalinde","dozalinde","mi","FA"]},{q:"The king is strong",ans:["rexar","kruza"],words:["rexar","rexara","kruza","belko","zekwi","krul","mi"]},{q:"I pray",ans:["mi","nopreyok"],words:["mi","tu","nopreyok","dopreyok","lo","la","nemi"]},{q:"She sings",ans:["la","nosingelon"],words:["la","lo","nosingelon","dosingelon","mi","tu","nemi"]},{q:"The school is new",ans:["schoolon","novek"],words:["schoolon","universek","novek","oldek","krul","minel","mi"]}],
+  fr:[{q:"Je vais maintenant",ans:["mi","nozalinde"],words:["mi","tu","nozalinde","dozalinde","noxa","tomar","lo"]},{q:"Il pense",ans:["lo","nofinka"],words:["lo","la","nofinka","tafinka","mi","tu","nemi"]},{q:"Nous construisons le royaume",ans:["nemi","nobrakto","rexara"],words:["nemi","nelo","nobrakto","tabrakto","rexara","citra","mi"]},{q:"Tu vas?",ans:["enka","tu","nozalinde"],words:["enka","tu","lo","nozalinde","dozalinde","mi","FA"]},{q:"Le roi est fort",ans:["rexar","kruza"],words:["rexar","rexara","kruza","belko","zekwi","krul","mi"]},{q:"Je prie",ans:["mi","nopreyok"],words:["mi","tu","nopreyok","dopreyok","lo","la","nemi"]},{q:"Elle chante",ans:["la","nosingelon"],words:["la","lo","nosingelon","dosingelon","mi","tu","nemi"]},{q:"L'école est nouvelle",ans:["schoolon","novek"],words:["schoolon","universek","novek","oldek","krul","minel","mi"]}],
+  de:[{q:"Ich gehe jetzt",ans:["mi","nozalinde"],words:["mi","tu","nozalinde","dozalinde","noxa","tomar","lo"]},{q:"Er denkt",ans:["lo","nofinka"],words:["lo","la","nofinka","tafinka","mi","tu","nemi"]},{q:"Wir bauen das Königreich",ans:["nemi","nobrakto","rexara"],words:["nemi","nelo","nobrakto","tabrakto","rexara","citra","mi"]},{q:"Gehst du?",ans:["enka","tu","nozalinde"],words:["enka","tu","lo","nozalinde","dozalinde","mi","FA"]},{q:"Der König ist stark",ans:["rexar","kruza"],words:["rexar","rexara","kruza","belko","zekwi","krul","mi"]},{q:"Ich bete",ans:["mi","nopreyok"],words:["mi","tu","nopreyok","dopreyok","lo","la","nemi"]},{q:"Sie singt",ans:["la","nosingelon"],words:["la","lo","nosingelon","dosingelon","mi","tu","nemi"]},{q:"Die Schule ist neu",ans:["schoolon","novek"],words:["schoolon","universek","novek","oldek","krul","minel","mi"]}]
+};
+
+const KIDS_DATA={
+  animals:[{af:"zarkon",ar:"كلب",en:"dog",fr:"chien",de:"Hund",e:"🐕"},{af:"katel",ar:"قطة",en:"cat",fr:"chat",de:"Katze",e:"🐈"},{af:"biron",ar:"طير",en:"bird",fr:"oiseau",de:"Vogel",e:"🐦"},{af:"melqua",ar:"سمكة",en:"fish",fr:"poisson",de:"Fisch",e:"🐟"},{af:"torvak",ar:"حصان",en:"horse",fr:"cheval",de:"Pferd",e:"🐎"},{af:"lionek",ar:"أسد",en:"lion",fr:"lion",de:"Löwe",e:"🦁"},{af:"elifon",ar:"فيل",en:"elephant",fr:"éléphant",de:"Elefant",e:"🐘"},{af:"kamelon",ar:"جمل",en:"camel",fr:"chameau",de:"Kamel",e:"🐪"},{af:"monkrel",ar:"قرد",en:"monkey",fr:"singe",de:"Affe",e:"🐒"},{af:"eaglerak",ar:"نسر",en:"eagle",fr:"aigle",de:"Adler",e:"🦅"},{af:"rabbion",ar:"أرنب",en:"rabbit",fr:"lapin",de:"Kaninchen",e:"🐰"},{af:"foxelon",ar:"ثعلب",en:"fox",fr:"renard",de:"Fuchs",e:"🦊"}],
+  colors:[{af:"bel",ar:"أبيض",en:"white",fr:"blanc",de:"weiß",e:"⬜"},{af:"noxar",ar:"أسود",en:"black",fr:"noir",de:"schwarz",e:"⬛"},{af:"rava",ar:"أحمر",en:"red",fr:"rouge",de:"rot",e:"🔴"},{af:"zela",ar:"أصفر",en:"yellow",fr:"jaune",de:"gelb",e:"🟡"},{af:"grena",ar:"أخضر",en:"green",fr:"vert",de:"grün",e:"🟢"},{af:"zirak",ar:"أزرق",en:"blue",fr:"bleu",de:"blau",e:"🔵"},{af:"oranjek",ar:"برتقالي",en:"orange",fr:"orange",de:"orange",e:"🟠"},{af:"purplek",ar:"بنفسجي",en:"purple",fr:"violet",de:"lila",e:"🟣"}],
+  numbers:[{af:"zer",ar:"صفر",en:"zero",fr:"zéro",de:"null",e:"0️⃣"},{af:"ka",ar:"واحد",en:"one",fr:"un",de:"eins",e:"1️⃣"},{af:"duv",ar:"اثنان",en:"two",fr:"deux",de:"zwei",e:"2️⃣"},{af:"tren",ar:"ثلاثة",en:"three",fr:"trois",de:"drei",e:"3️⃣"},{af:"kvarn",ar:"أربعة",en:"four",fr:"quatre",de:"vier",e:"4️⃣"},{af:"sinka",ar:"خمسة",en:"five",fr:"cinq",de:"fünf",e:"5️⃣"},{af:"sesh",ar:"ستة",en:"six",fr:"six",de:"sechs",e:"6️⃣"},{af:"sevan",ar:"سبعة",en:"seven",fr:"sept",de:"sieben",e:"7️⃣"},{af:"okran",ar:"ثمانية",en:"eight",fr:"huit",de:"acht",e:"8️⃣"},{af:"novan",ar:"تسعة",en:"nine",fr:"neuf",de:"neun",e:"9️⃣"}],
+  greet:[{af:"otomus",ar:"أهلاً",en:"hello",fr:"bonjour",de:"Hallo",e:"👋"},{af:"eyoma",ar:"وداعاً",en:"goodbye",fr:"au revoir",de:"Tschüss",e:"🤗"},{af:"FA",ar:"نعم",en:"yes",fr:"oui",de:"ja",e:"✅"},{af:"FÄ",ar:"لا",en:"no",fr:"non",de:"nein",e:"❌"},{af:"kordel",ar:"قلب",en:"heart",fr:"cœur",de:"Herz",e:"❤️"},{af:"salen",ar:"سلام",en:"peace",fr:"paix",de:"Frieden",e:"🕊️"}]
+};
+
+const GRAMMAR={
+  ar:[{title:"⏰ الأزمنة الثلاثة",text:"بادئة تُضاف قبل الفعل مباشرة، والفعل لا يتغير أبداً!",examples:[{af:"do- = ماضي | no- = حاضر | ta- = مستقبل",nat:""},{af:"mi dozalinde → mi nozalinde → mi tazalinde",nat:"ذهبتُ → أذهب → سأذهب"}]},{title:"📝 ترتيب الجملة",text:"الترتيب: [ضمير] + [زمن+فعل] + [مفعول] — الأفعال لا تتصرف!",examples:[{af:"mi nofinka · tu nofinka · lo nofinka",nat:"أنا أفكر · أنت تفكر · هو يفكر"}]},{title:"👥 الجمع والتأنيث",text:"الجمع: أضف i | التأنيث: أضف el أو ova",examples:[{af:"zarkon → zarkoni (كلاب)",nat:""},{af:"rexar → rexarel (ملكة)",nat:""}]},{title:"❓ السؤال والأمر",text:"السؤال: enka في البداية | الأمر: الفعل وحده",examples:[{af:"enka tu nozalinde? (هل تذهب؟)",nat:""},{af:"zalinde! (اذهب!) · finka! (فكّر!)",nat:""}]},{title:"🔗 الشرط",text:"استخدم ifa للشرط",examples:[{af:"ifa tu tazalinde, mi tazalinde kå tu.",nat:"إذا كنت ستذهب، سأذهب معك."}]},{title:"🔤 الضمائر",text:"",examples:[{af:"mi=أنا · tu=أنت · lo=هو · la=هي",nat:""},{af:"nemi=نحن · netu=أنتم · nelo=هم",nat:""}]},{title:"🏠 الملكية",text:"lop = ملكية غير مادية | lopa = ملكية مادية | lopiso = ملكية جمع",examples:[{af:"GINA = توكيد | DOGINA = نفي",nat:""}]}],
+  en:[{title:"⏰ Three Tenses",text:"A prefix added before the verb — the verb never changes!",examples:[{af:"do- = past | no- = present | ta- = future",nat:""},{af:"mi dozalinde → mi nozalinde → mi tazalinde",nat:"I went → I go → I will go"}]},{title:"📝 Sentence Order",text:"Order: [pronoun] + [tense+verb] + [object]",examples:[{af:"mi nofinka · tu nofinka · lo nofinka",nat:"I think · You think · He thinks"}]},{title:"👥 Plural and Feminine",text:"Plural: add i | Feminine: add el or ova",examples:[{af:"zarkon → zarkoni (dogs)",nat:""},{af:"rexar → rexarel (queen)",nat:""}]},{title:"❓ Questions and Commands",text:"Questions: enka at start | Commands: verb alone",examples:[{af:"enka tu nozalinde? (Are you going?)",nat:""},{af:"zalinde! (Go!) · finka! (Think!)",nat:""}]},{title:"🔗 Conditionals",text:"Use ifa for conditions",examples:[{af:"ifa tu tazalinde, mi tazalinde kå tu.",nat:"If you will go, I will go with you."}]},{title:"🔤 Pronouns",text:"",examples:[{af:"mi=I · tu=you · lo=he · la=she",nat:""},{af:"nemi=we · netu=you(pl) · nelo=they",nat:""}]},{title:"🏠 Possession",text:"lop = abstract possession | lopa = physical possession | lopiso = plural possession",examples:[{af:"GINA = emphasis | DOGINA = negation",nat:""}]}],
+  fr:[{title:"⏰ Trois Temps",text:"Un préfixe ajouté avant le verbe — le verbe ne change jamais!",examples:[{af:"do- = passé | no- = présent | ta- = futur",nat:""},{af:"mi dozalinde → mi nozalinde → mi tazalinde",nat:"Je suis allé → Je vais → J'irai"}]},{title:"📝 Ordre de la Phrase",text:"Ordre: [pronom] + [temps+verbe] + [objet]",examples:[{af:"mi nofinka · tu nofinka · lo nofinka",nat:"Je pense · Tu penses · Il pense"}]},{title:"👥 Pluriel et Féminin",text:"Pluriel: ajouter i | Féminin: ajouter el ou ova",examples:[{af:"zarkon → zarkoni (chiens)",nat:""},{af:"rexar → rexarel (reine)",nat:""}]},{title:"❓ Questions et Ordres",text:"Questions: enka au début | Ordres: verbe seul",examples:[{af:"enka tu nozalinde? (Tu vas?)",nat:""},{af:"zalinde! (Va!) · finka! (Pense!)",nat:""}]},{title:"🔗 Conditionnel",text:"Utilisez ifa pour les conditions",examples:[{af:"ifa tu tazalinde, mi tazalinde kå tu.",nat:"Si tu vas, j'irai avec toi."}]},{title:"🔤 Pronoms",text:"",examples:[{af:"mi=je · tu=tu · lo=il · la=elle",nat:""},{af:"nemi=nous · netu=vous · nelo=ils",nat:""}]},{title:"🏠 Possession",text:"lop = possession abstraite | lopa = possession physique | lopiso = possession plurielle",examples:[{af:"GINA = emphase | DOGINA = négation",nat:""}]}],
+  de:[{title:"⏰ Drei Zeitformen",text:"Ein Präfix vor dem Verb — das Verb ändert sich nie!",examples:[{af:"do- = Vergangenheit | no- = Gegenwart | ta- = Zukunft",nat:""},{af:"mi dozalinde → mi nozalinde → mi tazalinde",nat:"Ich ging → Ich gehe → Ich werde gehen"}]},{title:"📝 Satzstellung",text:"Reihenfolge: [Pronomen] + [Zeit+Verb] + [Objekt]",examples:[{af:"mi nofinka · tu nofinka · lo nofinka",nat:"Ich denke · Du denkst · Er denkt"}]},{title:"👥 Plural und Femininum",text:"Plural: i hinzufügen | Femininum: el oder ova",examples:[{af:"zarkon → zarkoni (Hunde)",nat:""},{af:"rexar → rexarel (Königin)",nat:""}]},{title:"❓ Fragen und Befehle",text:"Fragen: enka am Anfang | Befehle: Verb allein",examples:[{af:"enka tu nozalinde? (Gehst du?)",nat:""},{af:"zalinde! (Geh!) · finka! (Denk!)",nat:""}]},{title:"🔗 Bedingungen",text:"Verwenden Sie ifa für Bedingungen",examples:[{af:"ifa tu tazalinde, mi tazalinde kå tu.",nat:"Wenn du gehst, gehe ich mit dir."}]},{title:"🔤 Pronomen",text:"",examples:[{af:"mi=ich · tu=du · lo=er · la=sie",nat:""},{af:"nemi=wir · netu=ihr · nelo=sie",nat:""}]},{title:"🏠 Besitz",text:"lop = abstrakter Besitz | lopa = physischer Besitz | lopiso = Pluralbesitz",examples:[{af:"GINA = Betonung | DOGINA = Verneinung",nat:""}]}]
+};
+
+function ls(k){try{return parseInt(localStorage.getItem(k)||"0")||0}catch(e){return 0}}
+function store(k,v){try{store(k,v)}catch(e){}}
+let L=null,xp=ls("af_xp"),streak=ls("af_streak");
+let activeCat="all",quizItems=[],qIdx=0,qScore=0,qActive=false;
+let builderWords=[],chIdx=0,kItems=[],kIdx=0,kActive=false;
+
+function selectLang(code){
+  L=LANGS[code];
+  document.getElementById("lang-screen").style.display="none";
+  document.getElementById("app").style.display="block";
+  document.documentElement.dir=L.dir;
+  document.documentElement.lang=code;
+  document.getElementById("h-title").textContent=L.title;
+  document.getElementById("h-sub").textContent=L.sub;
+  document.getElementById("lang-btn").textContent=L.flag+" "+L.name;
+  document.getElementById("xp").textContent=xp;
+  document.getElementById("streak").textContent=streak;
+  resetState();buildNav();buildCats();renderVocab();renderGrammar();renderNums();renderDict();nextChallenge();renderKids();updateUI();
+}
+
+function resetState(){
+  activeCat="all";qActive=false;qIdx=0;qScore=0;chIdx=0;builderWords=[];kActive=false;
+  document.title=L.title+" — "+L.sub;
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id==="sec-vocab"));
+  ["animals","colors","numbers","greet","quiz"].forEach(s=>{document.getElementById("k-"+s).style.display=s==="animals"?"block":"none";});
+  document.getElementById("modal").classList.remove("show");
+  document.getElementById("search-input").value="";
+  document.getElementById("quiz-opts").innerHTML="";
+  document.getElementById("q-q").textContent="—";document.getElementById("q-type").textContent="—";document.getElementById("q-hint").textContent="";
+  document.getElementById("q-lbl").textContent="0/10";document.getElementById("q-fill").style.width="0%";document.getElementById("q-sc").textContent="0";
+  document.getElementById("quiz-fb").className="quiz-fb";document.getElementById("next-btn").classList.remove("hide");
+}
+function backToLang(){
+  document.getElementById("app").style.display="none";
+  document.getElementById("lang-screen").style.display="flex";
+  document.documentElement.dir="rtl";
+}
+
+function buildNav(){
+  const ids=["vocab","quiz","grammar","numbers","builder","dict","kids"];
+  const container=document.getElementById("nav-tabs");
+  container.innerHTML="";
+  L.tabs.forEach((t,i)=>{
+    const btn=document.createElement("button");
+    btn.className="tab"+(i===0?" active":"")+(i===6?" kids-tab":"");
+    btn.textContent=t;
+    btn.dataset.sec=ids[i];
+    btn.onclick=function(){showSec(this.dataset.sec,this);};
+    container.appendChild(btn);
+  });
+}
+
+function showSec(id,btn){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById("sec-"+id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function updateUI(){
+  ["vocab","quiz","gram","nums","build","dict"].forEach((id,i)=>{
+    const el=document.getElementById("t-"+id);
+    if(el)el.textContent=L.secTitles[i];
+  });
+  document.getElementById("search-input").placeholder=L.search;
+  document.getElementById("ch-lbl").textContent=L.translate;
+  document.getElementById("check-btn").textContent=L.check;
+  document.getElementById("next-ch-btn").textContent=L.nextCh;
+  document.getElementById("next-btn").textContent=L.start;
+  document.getElementById("nums-rule").textContent=L.numsRule;
+  document.getElementById("kids-title").textContent=L.kTitle;
+  document.getElementById("m-btn").textContent=L.restart;
+}
+
+function addXP(n){
+  xp+=n;store("af_xp",xp);
+  document.getElementById("xp").textContent=xp;
+  const el=document.querySelector(".stat.g");
+  el.style.transform="scale(1.2)";setTimeout(()=>el.style.transform="",300);
+}
+
+function buildCats(){
+  const allCats=[...new Set(VOCAB.map(v=>v.cat))];
+  const labels=CATS_LABELS[L.field]||CATS_LABELS.en;
+  const container=document.getElementById("cat-filter");
+  container.innerHTML="";
+  // All button
+  const allBtn=document.createElement("button");
+  allBtn.className="pill active";
+  allBtn.textContent=L.all;
+  allBtn.dataset.cat="all";
+  allBtn.onclick=function(){filterCat("all",this);};
+  container.appendChild(allBtn);
+  // Category buttons
+  allCats.forEach(c=>{
+    const btn=document.createElement("button");
+    btn.className="pill";
+    btn.textContent=labels[c]||c;
+    btn.dataset.cat=c;
+    btn.onclick=function(){filterCat(this.dataset.cat,this);};
+    container.appendChild(btn);
+  });
+}
+
+function filterCat(cat,btn){
+  activeCat=cat;
+  document.querySelectorAll("#cat-filter .pill").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  renderVocab();
+}
+
+function renderVocab(){
+  if(!L)return;
+  const items=activeCat==="all"?VOCAB:VOCAB.filter(v=>v.cat===activeCat);
+  document.getElementById("vocab-count").textContent=items.length+L.words;
+  const catLabels=CATS_LABELS[L.field]||CATS_LABELS.en;
+  let html="";
+  items.forEach(v=>{
+    const native=v[L.field]||v.en;
+    const cat=catLabels[v.cat]||v.cat;
+    const div=document.createElement("div");
+    div.className="vcard";
+    div.onclick=function(){this.style.opacity=this.style.opacity==="0.7"?"1":"0.7";addXP(1);};
+    div.innerHTML='<div class="vcard-cat">'+cat+'</div><div class="vcard-emoji">'+(v.e||"")+'</div><div class="vcard-af">'+v.af+'</div><div class="vcard-native">'+native+"</div>";
+    html+=div.outerHTML;
+  });
+  document.getElementById("vocab-grid").innerHTML=html;
+}
+
+function renderGrammar(){
+  if(!L)return;
+  const rules=GRAMMAR[L.field]||GRAMMAR.en;
+  document.getElementById("gram-content").innerHTML=rules.map(r=>{
+    let h='<div class="gram-card"><div class="gram-title">'+r.title+"</div>";
+    if(r.text)h+='<div class="gram-text">'+r.text+"</div>";
+    r.examples.forEach(ex=>{h+='<div class="example"><div class="ex-af">'+ex.af+"</div>";if(ex.nat)h+='<div class="ex-nat">'+ex.nat+"</div>";h+="</div>";});
+    h+="</div>";return h;
+  }).join("");
+}
+
+const NUM_WORDS={ar:["صفر","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة","مائة","ألف"],en:["zero","one","two","three","four","five","six","seven","eight","nine","ten","hundred","thousand"],fr:["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","cent","mille"],de:["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","hundert","tausend"]};
+function renderNums(){const nw=NUM_WORDS[L.field]||NUM_WORDS.en;document.getElementById("nums-grid").innerHTML=NUMBERS.map((n,i)=>'<div class="ncard" onclick="addXP(2)"><div class="nd">'+n.n+'</div><div class="naf">'+n.af+'</div><div style="font-size:.75rem;color:var(--td);margin-top:2px">'+nw[i]+'</div></div>').join("");}
+function renderNumsOld(){
+  document.getElementById("nums-grid").innerHTML=NUMBERS.map(n=>'<div class="ncard" onclick="addXP(2)"><div class="nd">'+n.n+'</div><div class="naf">'+n.af+"</div></div>").join("");
+}
+
+function quizAction(){if(!qActive){startQuiz();}else if(qIdx>=quizItems.length){endQuiz();}else{nextQ();}}
+
+function startQuiz(){
+  qActive=true;qScore=0;qIdx=0;
+  quizItems=shuffle([...VOCAB]).slice(0,10);
+  document.getElementById("next-btn").textContent=L.next;
+  document.getElementById("next-btn").classList.remove("hide");
+  nextQ();
+}
+
+function nextQ(){
+  if(qIdx>=quizItems.length){endQuiz();return;}
+  const item=quizItems[qIdx];
+  const nw=item[L.field]||item.en;
+  const amb=VOCAB.some(v=>v!==item&&(v[L.field]||v.en)===nw);
+  const flip=amb?true:Math.random()>0.5;
+  let q,ans,badge;
+  if(flip){q=item.af;ans=nw;badge=L.quizType[0];}
+  else{q=nw;ans=item.af;badge=L.quizType[1];}
+  document.getElementById("q-fill").style.width=(qIdx/quizItems.length*100)+"%";
+  document.getElementById("q-lbl").textContent=qIdx+"/"+quizItems.length;
+  document.getElementById("q-sc").textContent=qScore;
+  document.getElementById("quiz-fb").className="quiz-fb";
+  document.getElementById("next-btn").classList.add("hide");
+  document.getElementById("q-type").textContent=badge;
+  document.getElementById("q-q").textContent=q;
+  document.getElementById("q-hint").textContent=item.e||"";
+  const wrongs=shuffle(VOCAB.filter(v=>v!==item&&v.af!==item.af&&(v[L.field]||v.en)!==nw)).slice(0,3);
+  const opts=shuffle([ans,...wrongs.map(w=>flip?(w[L.field]||w.en):w.af)]);
+  const container=document.getElementById("quiz-opts");
+  container.innerHTML="";
+  opts.forEach(o=>{
+    const btn=document.createElement("button");
+    btn.className="qopt";
+    btn.textContent=o;
+    btn.dataset.correct=ans;
+    btn.onclick=function(){checkQ(this,this.textContent,this.dataset.correct);};
+    container.appendChild(btn);
+  });
+}
+
+function checkQ(btn,sel,ans){
+  document.querySelectorAll(".qopt").forEach(b=>b.disabled=true);
+  const fb=document.getElementById("quiz-fb");
+  if(sel===ans){btn.classList.add("correct");fb.textContent=L.correct;fb.className="quiz-fb show ok";qScore++;addXP(10);}
+  else{btn.classList.add("wrong");document.querySelectorAll(".qopt").forEach(b=>{if(b.textContent===ans)b.classList.add("correct");});fb.textContent=L.wrong+ans;fb.className="quiz-fb show fail";}
+  qIdx++;
+  document.getElementById("next-btn").classList.remove("hide");
+  document.getElementById("next-btn").textContent=qIdx>=quizItems.length?L.result:L.next;
+}
+
+function endQuiz(){
+  qActive=false;
+  streak++;store("af_streak",streak);
+  document.getElementById("streak").textContent=streak;
+  const pct=Math.round(qScore/quizItems.length*100);
+  document.getElementById("m-star").textContent=pct>=80?"🏆":pct>=60?"⭐":"💪";
+  document.getElementById("m-title").textContent=pct>=80?L.great:pct>=60?L.good:L.cont;
+  document.getElementById("m-body").textContent=qScore+"/"+quizItems.length+" ("+pct+"%)";
+  document.getElementById("m-btn").textContent=L.restart;
+  document.getElementById("modal").classList.add("show");
+  document.getElementById("next-btn").textContent=L.start;
+  document.getElementById("next-btn").classList.remove("hide");
+}
+
+function closeModal(){document.getElementById("modal").classList.remove("show");startQuiz();}
+
+function nextChallenge(){
+  if(!L)return;
+  clearBuilder();
+  const chs=CHALLENGES[L.field]||CHALLENGES.en;
+  const ch=chs[chIdx%chs.length];
+  document.getElementById("ch-text").textContent=ch.q;
+  const wb=document.getElementById("word-bank");
+  wb.innerHTML="";
+  shuffle([...ch.words]).forEach(w=>{
+    const btn=document.createElement("button");
+    btn.className="bword";
+    btn.textContent=w;
+    btn.onclick=function(){addWord(w,this);};
+    wb.appendChild(btn);
+  });
+  document.getElementById("builder-fb").style.display="none";
+  chIdx++;
+}
+
+function addWord(w,btn){
+  if(btn.classList.contains("used"))return;
+  btn.classList.add("used");
+  builderWords.push(w);
+  renderSent();
+}
+
+function renderSent(){
+  const area=document.getElementById("sentence-area");
+  area.innerHTML="";
+  builderWords.forEach((w,i)=>{
+    const sp=document.createElement("span");
+    sp.className="sword";
+    sp.textContent=w;
+    sp.onclick=function(){removeWord(i);};
+    area.appendChild(sp);
+  });
+}
+
+function removeWord(i){
+  const w=builderWords[i];
+  builderWords.splice(i,1);
+  renderSent();
+  document.querySelectorAll(".bword").forEach(b=>{
+    if(b.textContent===w&&b.classList.contains("used")){b.classList.remove("used");return;}
+  });
+}
+
+function clearBuilder(){
+  builderWords=[];
+  if(document.getElementById("sentence-area"))document.getElementById("sentence-area").innerHTML="";
+  document.querySelectorAll(".bword").forEach(b=>b.classList.remove("used"));
+}
+
+function checkBuilder(){
+  if(!L)return;
+  const chs=CHALLENGES[L.field]||CHALLENGES.en;
+  const ch=chs[(chIdx-1)%chs.length];
+  const fb=document.getElementById("builder-fb");
+  fb.style.display="block";
+  if(builderWords.join(" ")===ch.ans.join(" ")){
+    fb.style.cssText="display:block;padding:11px 14px;border-radius:9px;font-size:0.86rem;margin-bottom:12px;background:var(--ok);border:1px solid var(--okb);color:#80E080;";
+    fb.textContent=L.builderFbOk;addXP(15);
+  }else{
+    fb.style.cssText="display:block;padding:11px 14px;border-radius:9px;font-size:0.86rem;margin-bottom:12px;background:var(--fail);border:1px solid var(--failb);color:#FF8080;";
+    fb.textContent=L.wrong+ch.ans.join(" ");
+  }
+}
+
+function renderDict(q){
+  if(!L)return;
+  const items=q?VOCAB.filter(v=>v.af.toLowerCase().includes(q)||(v[L.field]||"").toLowerCase().includes(q)):VOCAB;
+  document.getElementById("dict-count").textContent=items.length+L.words;
+  const catLabels=CATS_LABELS[L.field]||CATS_LABELS.en;
+  let html="";
+  items.forEach(v=>{
+    const native=v[L.field]||v.en;
+    const cat=catLabels[v.cat]||v.cat;
+    html+='<div class="vcard"><div class="vcard-cat">'+cat+'</div><div class="vcard-emoji">'+(v.e||"")+'</div><div class="vcard-af">'+v.af+'</div><div class="vcard-native">'+native+"</div></div>";
+  });
+  document.getElementById("dict-grid").innerHTML=html;
+}
+
+function searchDict(){renderDict(document.getElementById("search-input").value.trim().toLowerCase());}
+
+function renderKids(){
+  if(!L)return;
+  const f=L.field;
+  const secs=["animals","colors","numbers","greet","quiz"];
+  const ktContainer=document.getElementById("kids-tabs");
+  ktContainer.innerHTML="";
+  L.kTabs.forEach((t,i)=>{
+    const btn=document.createElement("button");
+    btn.className="kid-tab"+(i===0?" ka":"");
+    btn.textContent=t;
+    btn.dataset.sec=secs[i];
+    btn.onclick=function(){kShow(this.dataset.sec,this);};
+    ktContainer.appendChild(btn);
+  });
+  ["animals","colors","numbers","greet"].forEach(sec=>{
+    const gid={"animals":"ka","colors":"kc","numbers":"kn","greet":"kg"}[sec]+"-grid";
+    let html="";
+    KIDS_DATA[sec].forEach(k=>{
+      html+='<div class="kid-card" onclick="addXP(3)"><span class="kid-emoji">'+k.e+'</span><div class="kid-af">'+k.af+'</div><div class="kid-native">'+(k[f]||k.en)+"</div></div>";
+    });
+    document.getElementById(gid).innerHTML=html;
+  });
+}
+
+function kShow(sec,btn){
+  document.querySelectorAll(".kids-sub,[id^=k-]").forEach(s=>{if(s.id.match(/^k-(animals|colors|numbers|greet|quiz)$/))s.style.display="none";});
+  document.querySelectorAll(".kid-tab").forEach(t=>t.classList.remove("ka"));
+  document.getElementById("k-"+sec).style.display="block";
+  btn.classList.add("ka");
+  if(sec==="quiz")kReset();
+}
+
+function kReset(){
+  kActive=false;kIdx=0;
+  document.getElementById("k-stars").textContent="";
+  document.getElementById("kq-q").textContent="?";
+  document.getElementById("kq-h").textContent="";
+  document.getElementById("k-opts").innerHTML="";
+  document.getElementById("k-next").textContent=L.kStart;
+}
+
+function kNext(){
+  if(!kActive){
+    kActive=true;kIdx=0;
+    const all=[...KIDS_DATA.animals,...KIDS_DATA.colors,...KIDS_DATA.numbers,...KIDS_DATA.greet];
+    kItems=shuffle(all).slice(0,8);
+    document.getElementById("k-next").textContent=L.kNext;
+    document.getElementById("k-stars").textContent="";
+  }
+  if(kIdx>=kItems.length){
+    document.getElementById("kq-q").textContent=L.kDone;
+    document.getElementById("kq-h").textContent=L.kFin;
+    document.getElementById("k-opts").innerHTML="";
+    document.getElementById("k-next").textContent=L.kAgain;
+    kActive=false;addXP(20);return;
+  }
+  const item=kItems[kIdx];
+  const f=L.field;
+  const ans=item[f]||item.en;
+  document.getElementById("kq-q").textContent=item.e+" "+item.af;
+  document.getElementById("kq-h").textContent=L.kMean;
+  const all=[...KIDS_DATA.animals,...KIDS_DATA.colors,...KIDS_DATA.numbers,...KIDS_DATA.greet];
+  const wrongs=shuffle(all.filter(k=>(k[f]||k.en)!==ans)).slice(0,3);
+  const opts=shuffle([ans,...wrongs.map(w=>w[f]||w.en)]);
+  const container=document.getElementById("k-opts");
+  container.innerHTML="";
+  opts.forEach(o=>{
+    const btn=document.createElement("button");
+    btn.className="kopt";
+    btn.textContent=o;
+    btn.dataset.correct=ans;
+    btn.onclick=function(){kCheck(this,this.textContent,this.dataset.correct);};
+    container.appendChild(btn);
+  });
+  kIdx++;
+}
+
+function kCheck(btn,sel,ans){
+  document.querySelectorAll(".kopt").forEach(b=>b.disabled=true);
+  const stars=document.getElementById("k-stars");
+  if(sel===ans){btn.classList.add("kc");stars.textContent+="⭐";addXP(5);}
+  else{btn.classList.add("kw");document.querySelectorAll(".kopt").forEach(b=>{if(b.textContent===ans)b.classList.add("kc");});stars.textContent+="💔";}
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// Show kids subsections properly on init
+document.querySelectorAll('[id^="k-"]').forEach(el=>{
+  if(el.id.match(/^k-(colors|numbers|greet|quiz)$/))el.style.display="none";
+});
+</script>
+</body>
+</html>
